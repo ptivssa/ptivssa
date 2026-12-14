@@ -20,7 +20,7 @@
                         sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
                     },
                     colors: {
-                        ptvs: {
+                        ptivs: {
                             navy: '#0F294A',
                             blue: '#1E40AF',
                             sky: '#0284C7',
@@ -68,7 +68,7 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200 selection:text-ptvs-navy">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200 selection:text-ptivs-navy">
 
     <!-- 全域提示訊息 Toast 容器 -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
@@ -104,17 +104,17 @@
             </div>
             <div class="overflow-y-auto p-6 space-y-4">
                 <img id="detail-image" src="" alt="" class="hidden w-full h-56 sm:h-72 object-cover rounded-xl shadow-sm bg-slate-100">
-                <h3 id="detail-title" class="text-xl sm:text-2xl font-bold text-ptvs-navy leading-snug"></h3>
+                <h3 id="detail-title" class="text-xl sm:text-2xl font-bold text-ptivs-navy leading-snug"></h3>
                 <div id="detail-meta" class="hidden flex-wrap gap-4 text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100"></div>
                 <div id="detail-content" class="text-slate-700 leading-relaxed whitespace-pre-line text-sm sm:text-base"></div>
                 <div id="detail-link-wrap" class="hidden pt-2">
-                    <a id="detail-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ptvs-gold hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
+                    <a id="detail-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ptivs-gold hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
                         <i data-lucide="external-link" class="w-4 h-4"></i> <span id="detail-link-text">前往相關連結</span>
                     </a>
                 </div>
             </div>
             <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex justify-end">
-                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-ptvs-navy text-white text-sm font-medium hover:bg-slate-800 transition">關閉視窗</button>
+                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-ptivs-navy text-white text-sm font-medium hover:bg-slate-800 transition">關閉視窗</button>
             </div>
         </div>
     </div>
@@ -124,18 +124,18 @@
     <!-- ===================================================================== -->
     <div id="frontend-view" class="flex-1 flex flex-col min-h-screen">
         <!-- 頂部導覽列 -->
-        <header class="sticky top-0 z-40 bg-ptvs-navy/95 backdrop-blur-md text-white shadow-md border-b border-white/10">
+        <header class="sticky top-0 z-40 bg-ptivs-navy/95 backdrop-blur-md text-white shadow-md border-b border-white/10">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex items-center justify-between h-16">
                     <!-- 學生會標誌與名稱 -->
                     <button onclick="navigateFrontend('home')" class="flex items-center gap-3 text-left group">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ptvs-gold to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ptivs-gold to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                             <i data-lucide="sun" class="w-5 h-5 text-white"></i>
                         </div>
                         <div>
                             <div id="header-site-title" class="font-bold text-base sm:text-lg tracking-wide leading-tight">屏東高工學生會</div>
                             <div class="flex items-center gap-2 text-[11px] text-amber-300/90 font-medium">
-                                <span>PTVS STUDENT UNION</span>
+                                <span>PTIVS STUDENT UNION</span>
                                 <span id="cloud-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-emerald-300">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 雲端連線中
                                 </span>
@@ -162,19 +162,19 @@
             <!-- 手機版下拉選單 -->
             <div id="mobile-nav" class="hidden lg:hidden bg-[#13335C] border-t border-white/10 px-4 py-3 space-y-1 shadow-xl">
                 <button onclick="navigateFrontend('home'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <i data-lucide="home" class="w-4 h-4 text-ptvs-gold"></i> 首頁
+                    <i data-lucide="home" class="w-4 h-4 text-ptivs-gold"></i> 首頁
                 </button>
                 <button onclick="navigateFrontend('latest'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <i data-lucide="megaphone" class="w-4 h-4 text-ptvs-gold"></i> <span id="mnav-label-0">學生會最新資料</span>
+                    <i data-lucide="megaphone" class="w-4 h-4 text-ptivs-gold"></i> <span id="mnav-label-0">學生會最新資料</span>
                 </button>
                 <button onclick="navigateFrontend('shops'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <i data-lucide="store" class="w-4 h-4 text-ptvs-gold"></i> <span id="mnav-label-1">本校特約商店</span>
+                    <i data-lucide="store" class="w-4 h-4 text-ptivs-gold"></i> <span id="mnav-label-1">本校特約商店</span>
                 </button>
                 <button onclick="navigateFrontend('mailbox'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <i data-lucide="mail-open" class="w-4 h-4 text-ptvs-gold"></i> <span id="mnav-label-2">學生意見信箱</span>
+                    <i data-lucide="mail-open" class="w-4 h-4 text-ptivs-gold"></i> <span id="mnav-label-2">學生意見信箱</span>
                 </button>
                 <button onclick="navigateFrontend('custom'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <i data-lucide="compass" class="w-4 h-4 text-ptvs-gold"></i> <span id="mnav-label-3">學生會資訊站</span>
+                    <i data-lucide="compass" class="w-4 h-4 text-ptivs-gold"></i> <span id="mnav-label-3">學生會資訊站</span>
                 </button>
             </div>
         </header>
@@ -183,19 +183,19 @@
         <main id="frontend-main" class="flex-1 w-full"></main>
 
         <!-- 頁尾 Footer -->
-        <footer class="bg-ptvs-navy text-slate-300 mt-16 border-t-4 border-ptvs-gold">
+        <footer class="bg-ptivs-navy text-slate-300 mt-16 border-t-4 border-ptivs-gold">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                     <div class="flex items-center gap-2.5 text-white font-bold text-lg mb-1.5">
-                        <i data-lucide="sun" class="w-5 h-5 text-ptvs-gold"></i>
+                        <i data-lucide="sun" class="w-5 h-5 text-ptivs-gold"></i>
                         <span id="footer-site-title">國立屏東高級工業職業學校學生會</span>
                     </div>
                     <p id="footer-contact-text" class="text-sm text-slate-400">900 屏東縣屏東市建國路25號｜學生活動中心一樓 學生會辦公室</p>
-                    <p class="text-xs text-slate-500 mt-2">&copy; 2026 屏東高工學生會 PTVS Student Union. All rights reserved.</p>
+                    <p class="text-xs text-slate-500 mt-2">&copy; 2026 屏東高工學生會 PTIVS Student Union. All rights reserved.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                     <button onclick="openAdminLogin()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-medium flex items-center gap-2 transition border border-white/10">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-ptvs-gold"></i> 管理員後台登入
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-ptivs-gold"></i> 管理員後台登入
                     </button>
                 </div>
             </div>
@@ -205,26 +205,26 @@
     <!-- ===================================================================== -->
     <!-- 後台登入視窗 -->
     <!-- ===================================================================== -->
-    <div id="admin-login-view" class="hidden min-h-screen bg-gradient-to-br from-ptvs-navy via-[#173B66] to-slate-900 items-center justify-center p-4">
+    <div id="admin-login-view" class="hidden min-h-screen bg-gradient-to-br from-ptivs-navy via-[#173B66] to-slate-900 items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 fade-in">
             <div class="text-center mb-6">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ptvs-gold to-amber-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ptivs-gold to-amber-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <i data-lucide="shield-check" class="w-8 h-8"></i>
                 </div>
-                <h2 class="text-2xl font-bold text-ptvs-navy">學生會後台管理系統</h2>
+                <h2 class="text-2xl font-bold text-ptivs-navy">學生會後台管理系統</h2>
                 <p class="text-sm text-slate-500 mt-1">輸入管理員密碼以編輯並即時同步網站內容</p>
             </div>
             <form id="admin-login-form" class="space-y-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1.5">管理員密碼</label>
                     <input type="password" id="admin-password-input" required placeholder="請輸入管理員密碼"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-ptvs-gold focus:border-ptvs-gold outline-none transition">
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-ptivs-gold focus:border-ptivs-gold outline-none transition">
                     <p class="text-xs text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 mt-2">
-                        初次預設密碼：<strong class="font-mono select-all">ptvs2026</strong>（登入後可於「第四專區與系統設定」修改）
+                        初次預設密碼：<strong class="font-mono select-all">ptivs2026</strong>（登入後可於「第四專區與系統設定」修改）
                     </p>
                 </div>
                 <div id="login-error-msg" class="hidden text-sm text-red-600 bg-red-50 px-3 py-2 rounded-xl border border-red-200"></div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-ptvs-gold to-amber-600 text-white font-bold shadow-md hover:brightness-105 transition">
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-ptivs-gold to-amber-600 text-white font-bold shadow-md hover:brightness-105 transition">
                     登入後台管理
                 </button>
                 <button type="button" onclick="exitAdminToFrontend()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-600 font-medium text-sm hover:bg-slate-200 transition">
@@ -239,10 +239,10 @@
     <!-- ===================================================================== -->
     <div id="admin-view" class="hidden min-h-screen flex-col bg-slate-100">
         <!-- 後台頂部工具列 -->
-        <header class="sticky top-0 z-40 bg-ptvs-navy text-white shadow-md">
+        <header class="sticky top-0 z-40 bg-ptivs-navy text-white shadow-md">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-ptvs-gold flex items-center justify-center shadow">
+                    <div class="w-9 h-9 rounded-xl bg-ptivs-gold flex items-center justify-center shadow">
                         <i data-lucide="sliders-horizontal" class="w-5 h-5 text-white"></i>
                     </div>
                     <div>
@@ -258,9 +258,9 @@
                         <i data-lucide="cloud-upload" class="w-4 h-4"></i> 儲存並同步至雲端
                     </button>
                     <button onclick="copyShareUrl('frontend')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
-                        <i data-lucide="link" class="w-3.5 h-3.5 text-ptvs-gold"></i> 複製前台網址
+                        <i data-lucide="link" class="w-3.5 h-3.5 text-ptivs-gold"></i> 複製前台網址
                     </button>
-                    <button onclick="exitAdminToFrontend()" class="px-3.5 py-2 rounded-xl bg-ptvs-gold hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                    <button onclick="exitAdminToFrontend()" class="px-3.5 py-2 rounded-xl bg-ptivs-gold hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
                         <i data-lucide="eye" class="w-3.5 h-3.5"></i> 檢視前台畫面
                     </button>
                     <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-medium transition">
@@ -302,7 +302,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mt-4">
                     <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
                         <span>雲端資料總容量</span>
-                        <span id="sidebar-size-text" class="text-ptvs-navy">0 KB / 950 KB</span>
+                        <span id="sidebar-size-text" class="text-ptivs-navy">0 KB / 950 KB</span>
                     </div>
                     <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div id="sidebar-size-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 5%"></div>
@@ -348,12 +348,12 @@
                 heroSubtitle: "串聯校園最新活動資訊、提案處理進度、特約商店學生證優惠與學生意見反映管道，打造更有温度的屏東高工校園。",
                 marqueeText: "📢 歡迎來到屏東高工學生會官方網站！憑本校有效學生證至校門口及屏東市區特約商店消費即享專屬優惠，最新活動與提案進度即時更新中！",
                 footerContact: "900 屏東縣屏東市建國路25號｜學生活動中心一樓 學生會辦公室",
-                adminPassword: "ptvs2026",
+                adminPassword: "ptivs2026",
                 buttons: [
                     { id: "latest", title: "學生會最新資料", subtitle: "校園活動資訊圖文、各提案處理進度追蹤", icon: "megaphone", gradient: "from-amber-500 to-orange-600" },
                     { id: "shops", title: "本校特約商店", subtitle: "憑屏東高工學生證享校園周邊店家專屬優惠", icon: "store", gradient: "from-blue-700 to-sky-600" },
                     { id: "mailbox", title: "學生意見信箱", subtitle: "意見信、特約商店推薦與學生權益反映表單", icon: "mail-open", gradient: "from-emerald-600 to-teal-600" },
-                    { id: "custom", title: "學生會資訊站", subtitle: "認識學生會組織、官方社群平台與財務徵信", icon: "compass", gradient: "from-indigo-700 to-ptvs-navy" }
+                    { id: "custom", title: "學生會資訊站", subtitle: "認識學生會組織、官方社群平台與財務徵信", icon: "compass", gradient: "from-indigo-700 to-ptivs-navy" }
                 ]
             },
             announcements: [
@@ -392,7 +392,7 @@
                     title: "2026 屏東高工歲末草地音樂祭暨校園文創市集",
                     date: "2026-12-26 14:00 - 17:30",
                     location: "本校大操場司令台前草坪",
-                    image: "https://placehold.co/800x450/0F294A/F59E0B?text=PTVS+Grass+Music+Festival",
+                    image: "https://placehold.co/800x450/0F294A/F59E0B?text=PTIVS+Grass+Music+Festival",
                     summary: "結合校內音樂與舞蹈社團演出、手作市集與特約餐車，打造屏工專屬的午後校園音樂派對！",
                     content: "【活動亮點】\n• 校內熱音社、吉他社、熱舞社接力熱血演出\n• 邀請屏東在地特色文創與美食攤位進駐\n• 憑學生證至服務台領取集點卡，完成任務即可兌換限量紀念徽章\n\n歡迎全校師生共同參與，一起用音樂迎接嶄新的一年！",
                     linkText: "查看活動節目表與報名資訊",
@@ -404,7 +404,7 @@
                     title: "高工盃全校 3對3 籃球鬥牛錦標賽",
                     date: "2026-11-21 12:30 - 16:30",
                     location: "本校戶外風雨籃球場",
-                    image: "https://placehold.co/800x450/1E40AF/FFFFFF?text=PTVS+3v3+Basketball+Cup",
+                    image: "https://placehold.co/800x450/1E40AF/FFFFFF?text=PTIVS+3v3+Basketball+Cup",
                     summary: "跨科系自由組隊熱血開打！冠亞季軍除頒發獎盃外，另可獲得特約商店餐飲禮券。",
                     content: "【競賽重點回顧】\n• 本屆共吸引全校 32 支隊伍報名參賽，展現各科系絕佳默契\n• 現場設有運動飲料補給站與防護員駐點\n• 恭喜機械科與電機科聯隊奪得本屆高工盃總冠軍！",
                     linkText: "",
@@ -416,7 +416,7 @@
                     title: "技職達人面對面：全國技能競賽國手經驗分享會",
                     date: "2026-11-05 13:10 - 15:00",
                     location: "本校視聽中心大禮堂",
-                    image: "https://placehold.co/800x450/0284C7/FFFFFF?text=PTVS+Skills+Talk",
+                    image: "https://placehold.co/800x450/0284C7/FFFFFF?text=PTIVS+Skills+Talk",
                     summary: "邀請榮獲全國技能競賽金牌的傑出校友返校，分享選手培訓心路歷程與升學備審技巧。",
                     content: "透過學長姐第一線的實戰經驗分享，幫助對技能競賽與技優甄審有興趣的同學提早規劃方向，現場 Q&A 互動熱烈。",
                     linkText: "",
@@ -426,7 +426,7 @@
             proposals: [
                 {
                     id: "prop-01",
-                    code: "PTVS-115-01",
+                    code: "PTIVS-115-01",
                     title: "實習工場旁增設冰溫熱飲水機與定期濾心檢驗透明化",
                     date: "2026-10-15",
                     status: "執行中",
@@ -435,7 +435,7 @@
                 },
                 {
                     id: "prop-02",
-                    code: "PTVS-115-02",
+                    code: "PTIVS-115-02",
                     title: "爭取段考前一週圖書館自習室延長開放至晚間 19:00",
                     date: "2026-11-02",
                     status: "已送校務會議",
@@ -444,7 +444,7 @@
                 },
                 {
                     id: "prop-03",
-                    code: "PTVS-115-03",
+                    code: "PTIVS-115-03",
                     title: "校慶園遊會開放外部特約餐車進駐與環保餐具租借站",
                     date: "2026-09-20",
                     status: "已完成",
@@ -453,7 +453,7 @@
                 },
                 {
                     id: "prop-04",
-                    code: "PTVS-115-04",
+                    code: "PTIVS-115-04",
                     title: "員生消費合作社增設悠遊卡與行動支付結帳櫃檯",
                     date: "2026-12-01",
                     status: "研議中",
@@ -545,7 +545,7 @@
                 cards: [
                     {
                         id: "c-01",
-                        title: "官方 Instagram (@ptvs_su)",
+                        title: "官方 Instagram (@ptivs_su)",
                         icon: "instagram",
                         description: "追蹤學生會官方 IG，第一時間掌握活動報名、限時動態抽獎與校園快訊！",
                         linkText: "前往追蹤 Instagram",
@@ -565,7 +565,7 @@
                         icon: "school",
                         description: "快速連結至國立屏東高級工業職業學校首頁，查詢行事曆與各處室公告。",
                         linkText: "前往屏東高工官網",
-                        linkUrl: "https://www.ptvs.ptc.edu.tw/"
+                        linkUrl: "https://www.ptivs.ptc.edu.tw/"
                     }
                 ]
             }
@@ -692,7 +692,7 @@
         function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
-            const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-ptvs-navy' : 'bg-emerald-600';
+            const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-ptivs-navy' : 'bg-emerald-600';
             el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium pointer-events-auto fade-in flex items-center gap-2`;
             el.innerHTML = `<span>${esc(msg)}</span>`;
             container.appendChild(el);
@@ -797,9 +797,9 @@
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === currentPage) {
-                    btn.classList.add('bg-white/15', 'text-ptvs-gold', 'font-bold');
+                    btn.classList.add('bg-white/15', 'text-ptivs-gold', 'font-bold');
                 } else {
-                    btn.classList.remove('bg-white/15', 'text-ptvs-gold', 'font-bold');
+                    btn.classList.remove('bg-white/15', 'text-ptivs-gold', 'font-bold');
                 }
             });
         }
@@ -854,7 +854,7 @@
                     </div>
                     <div class="relative z-10 flex-1 min-w-0">
                         <div class="text-xs font-extrabold tracking-wider text-slate-400 group-hover:text-white/80 mb-0.5">0${idx + 1}</div>
-                        <h3 class="text-lg sm:text-xl font-black text-ptvs-navy group-hover:text-white transition-colors truncate">${esc(btn.title)}</h3>
+                        <h3 class="text-lg sm:text-xl font-black text-ptivs-navy group-hover:text-white transition-colors truncate">${esc(btn.title)}</h3>
                         <p class="text-xs sm:text-sm text-slate-500 group-hover:text-white/90 mt-1 line-clamp-2">${esc(btn.subtitle)}</p>
                     </div>
                     <div class="relative z-10 w-9 h-9 rounded-full bg-slate-100 group-hover:bg-white/20 text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
@@ -864,19 +864,19 @@
             `).join('');
 
             const annsHTML = sortedAnns.length ? sortedAnns.map(ann => `
-                <article onclick="openAnnDetail('${esc(ann.id)}')" class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200/80 hover:border-ptvs-gold transition-all cursor-pointer flex flex-col justify-between">
+                <article onclick="openAnnDetail('${esc(ann.id)}')" class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200/80 hover:border-ptivs-gold transition-all cursor-pointer flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2.5">
                             <div class="flex items-center gap-1.5">
                                 ${ann.pinned ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-100 text-red-600">置頂</span>` : ''}
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-ptvs-navy/10 text-ptvs-navy">${esc(ann.category)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-ptivs-navy/10 text-ptivs-navy">${esc(ann.category)}</span>
                             </div>
                             <span class="text-xs text-slate-400 font-medium">${esc(ann.date)}</span>
                         </div>
                         <h3 class="font-bold text-slate-800 group-hover:text-amber-600 transition-colors line-clamp-2 text-base mb-2">${esc(ann.title)}</h3>
                         <p class="text-sm text-slate-500 line-clamp-2 leading-relaxed">${esc(ann.summary)}</p>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ptvs-navy group-hover:text-amber-600">
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ptivs-navy group-hover:text-amber-600">
                         <span>點擊閱讀完整公告</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                     </div>
@@ -886,9 +886,9 @@
             return `
                 <div class="fade-in">
                     <!-- 跑馬燈 -->
-                    <div class="bg-gradient-to-r from-amber-500 via-ptvs-gold to-amber-500 text-ptvs-navy py-2 px-4 shadow-sm">
+                    <div class="bg-gradient-to-r from-amber-500 via-ptivs-gold to-amber-500 text-ptivs-navy py-2 px-4 shadow-sm">
                         <div class="max-w-6xl mx-auto flex items-center gap-3">
-                            <span class="px-2.5 py-0.5 rounded-md bg-ptvs-navy text-amber-300 text-xs font-bold shrink-0">校園快訊</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-ptivs-navy text-amber-300 text-xs font-bold shrink-0">校園快訊</span>
                             <div class="marquee-wrap flex-1 text-xs sm:text-sm font-bold">
                                 <div class="marquee-track">${esc(cfg.marqueeText)}</div>
                             </div>
@@ -896,7 +896,7 @@
                     </div>
 
                     <!-- 主視覺橫幅 -->
-                    <section class="relative bg-gradient-to-br from-ptvs-navy via-[#163A66] to-slate-900 text-white overflow-hidden">
+                    <section class="relative bg-gradient-to-br from-ptivs-navy via-[#163A66] to-slate-900 text-white overflow-hidden">
                         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F59E0B 1.5px, transparent 1.5px); background-size: 26px 26px;"></div>
                         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
                             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold mb-4 backdrop-blur-sm">
@@ -910,8 +910,8 @@
                     <!-- 四大功能按鈕 (2x2) -->
                     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10">
                         <div class="mb-5">
-                            <h2 class="text-xl sm:text-2xl font-black text-ptvs-navy flex items-center gap-2.5">
-                                <span class="w-2 h-7 rounded-full bg-ptvs-gold inline-block"></span> 學生會四大服務專區
+                            <h2 class="text-xl sm:text-2xl font-black text-ptivs-navy flex items-center gap-2.5">
+                                <span class="w-2 h-7 rounded-full bg-ptivs-gold inline-block"></span> 學生會四大服務專區
                             </h2>
                             <p class="text-xs sm:text-sm text-slate-500 mt-1">點選下方功能卡片進入各項學生會專屬服務</p>
                         </div>
@@ -923,8 +923,8 @@
                     <!-- 首頁最新資訊公告區 -->
                     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
                         <div class="mb-5">
-                            <h2 class="text-xl sm:text-2xl font-black text-ptvs-navy flex items-center gap-2.5">
-                                <span class="w-2 h-7 rounded-full bg-ptvs-navy inline-block"></span> 最新資訊與校園公告
+                            <h2 class="text-xl sm:text-2xl font-black text-ptivs-navy flex items-center gap-2.5">
+                                <span class="w-2 h-7 rounded-full bg-ptivs-navy inline-block"></span> 最新資訊與校園公告
                             </h2>
                             <p class="text-xs sm:text-sm text-slate-500 mt-1">即時掌握屏東高工學生會最新消息與重要通知</p>
                         </div>
@@ -951,7 +951,7 @@
                 <div class="space-y-6">
                     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                         ${actCats.map(cat => `
-                            <button onclick="setActFilter('${esc(cat)}')" class="px-4 py-2 rounded-full text-sm font-bold transition shrink-0 ${currentActivityFilter === cat ? 'bg-ptvs-navy text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:border-ptvs-gold'}">
+                            <button onclick="setActFilter('${esc(cat)}')" class="px-4 py-2 rounded-full text-sm font-bold transition shrink-0 ${currentActivityFilter === cat ? 'bg-ptivs-navy text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:border-ptivs-gold'}">
                                 ${esc(cat)}
                             </button>
                         `).join('')}
@@ -962,19 +962,19 @@
                             ${filteredActs.map(act => `
                                 <article onclick="openActDetail('${esc(act.id)}')" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all cursor-pointer flex flex-col">
                                     <div class="relative h-52 sm:h-60 bg-slate-100 overflow-hidden">
-                                        <img src="${esc(act.image)}" alt="${esc(act.title)}" onerror="this.src='https://placehold.co/800x450/0F294A/F59E0B?text=PTVS+Activity'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ptvs-navy/90 text-amber-300 backdrop-blur-sm shadow">${esc(act.category || '活動資訊')}</span>
+                                        <img src="${esc(act.image)}" alt="${esc(act.title)}" onerror="this.src='https://placehold.co/800x450/0F294A/F59E0B?text=PTIVS+Activity'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ptivs-navy/90 text-amber-300 backdrop-blur-sm shadow">${esc(act.category || '活動資訊')}</span>
                                     </div>
                                     <div class="p-6 flex-1 flex flex-col justify-between">
                                         <div>
-                                            <h3 class="text-lg sm:text-xl font-bold text-ptvs-navy group-hover:text-amber-600 transition-colors mb-2.5">${esc(act.title)}</h3>
+                                            <h3 class="text-lg sm:text-xl font-bold text-ptivs-navy group-hover:text-amber-600 transition-colors mb-2.5">${esc(act.title)}</h3>
                                             <div class="space-y-1.5 text-xs sm:text-sm text-slate-500 mb-3">
-                                                <div class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-ptvs-gold shrink-0"></i><span>${esc(act.date)}</span></div>
-                                                <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ptvs-gold shrink-0"></i><span>${esc(act.location)}</span></div>
+                                                <div class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-ptivs-gold shrink-0"></i><span>${esc(act.date)}</span></div>
+                                                <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ptivs-gold shrink-0"></i><span>${esc(act.location)}</span></div>
                                             </div>
                                             <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${esc(act.summary)}</p>
                                         </div>
-                                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-ptvs-navy group-hover:text-amber-600">
+                                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-ptivs-navy group-hover:text-amber-600">
                                             <span>查看完整活動圖文</span>
                                             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                                         </div>
@@ -1006,11 +1006,11 @@
                         const bCls = badgeStyles[p.status] || badgeStyles['研議中'];
                         const barCls = barStyles[p.status] || barStyles['研議中'];
                         return `
-                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-ptvs-gold/60 transition">
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-ptivs-gold/60 transition">
                                 <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-ptvs-navy text-amber-300">${esc(p.code || 'PROPOSAL')}</span>
+                                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-ptivs-navy text-amber-300">${esc(p.code || 'PROPOSAL')}</span>
                                             <span class="text-xs text-slate-400">提出時間：${esc(p.date)}</span>
                                         </div>
                                         <h3 class="text-lg font-bold text-slate-800">${esc(p.title)}</h3>
@@ -1021,7 +1021,7 @@
                                 <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
                                     <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                                         <span class="text-slate-600">目前處理進度</span>
-                                        <span class="text-ptvs-navy">${pct}%</span>
+                                        <span class="text-ptivs-navy">${pct}%</span>
                                     </div>
                                     <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                                         <div class="h-full ${barCls} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
@@ -1035,21 +1035,21 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptvs-navy hover:text-amber-600 mb-5 transition">
+                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptivs-navy hover:text-amber-600 mb-5 transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
                     </button>
-                    <div class="bg-gradient-to-r from-ptvs-navy to-[#1A4373] rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
+                    <div class="bg-gradient-to-r from-ptivs-navy to-[#1A4373] rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
                         <h1 class="text-2xl sm:text-3xl font-black mb-2">${esc(btnInfo.title)}</h1>
                         <p class="text-blue-100 text-sm sm:text-base">${esc(btnInfo.subtitle)}</p>
                     </div>
 
                     <!-- 兩大項頁籤切換 -->
                     <div class="flex p-1.5 bg-slate-200/80 rounded-2xl max-w-md mb-8">
-                        <button onclick="switchLatestSubTab('activities')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${currentLatestTab === 'activities' ? 'bg-white text-ptvs-navy shadow-sm' : 'text-slate-600 hover:text-ptvs-navy'}">
-                            <i data-lucide="image" class="w-4 h-4 text-ptvs-gold"></i> 活動資訊
+                        <button onclick="switchLatestSubTab('activities')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${currentLatestTab === 'activities' ? 'bg-white text-ptivs-navy shadow-sm' : 'text-slate-600 hover:text-ptivs-navy'}">
+                            <i data-lucide="image" class="w-4 h-4 text-ptivs-gold"></i> 活動資訊
                         </button>
-                        <button onclick="switchLatestSubTab('proposals')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${currentLatestTab === 'proposals' ? 'bg-white text-ptvs-navy shadow-sm' : 'text-slate-600 hover:text-ptvs-navy'}">
-                            <i data-lucide="list-checks" class="w-4 h-4 text-ptvs-gold"></i> 各提案進度
+                        <button onclick="switchLatestSubTab('proposals')" class="flex-1 py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ${currentLatestTab === 'proposals' ? 'bg-white text-ptivs-navy shadow-sm' : 'text-slate-600 hover:text-ptivs-navy'}">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-ptivs-gold"></i> 各提案進度
                         </button>
                     </div>
 
@@ -1083,25 +1083,25 @@
             const cardsHTML = filtered.length ? filtered.map(shop => `
                 <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all flex flex-col">
                     <div class="relative h-48 bg-slate-100 overflow-hidden">
-                        <img src="${esc(shop.image)}" alt="${esc(shop.name)}" onerror="this.src='https://placehold.co/600x400/0F294A/FFFFFF?text=PTVS+Partner+Shop'" class="w-full h-full object-cover">
-                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-ptvs-navy shadow-sm">${esc(shop.category || '特約商店')}</span>
+                        <img src="${esc(shop.image)}" alt="${esc(shop.name)}" onerror="this.src='https://placehold.co/600x400/0F294A/FFFFFF?text=PTIVS+Partner+Shop'" class="w-full h-full object-cover">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-ptivs-navy shadow-sm">${esc(shop.category || '特約商店')}</span>
                     </div>
                     <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-ptvs-navy mb-3">${esc(shop.name)}</h3>
+                            <h3 class="text-lg font-bold text-ptivs-navy mb-3">${esc(shop.name)}</h3>
                             <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 rounded-2xl p-3.5 mb-4">
                                 <div class="text-xs font-black text-amber-700 flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="badge-percent" class="w-4 h-4 text-ptvs-gold"></i> 憑屏東高工學生證優惠內容
+                                    <i data-lucide="badge-percent" class="w-4 h-4 text-ptivs-gold"></i> 憑屏東高工學生證優惠內容
                                 </div>
                                 <p class="text-sm font-bold text-slate-800 leading-snug">${esc(shop.discount)}</p>
                             </div>
                             <div class="space-y-1.5 text-xs text-slate-600 mb-3">
-                                <div class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ptvs-navy shrink-0 mt-0.5"></i><span>${esc(shop.address)}</span></div>
-                                <div class="flex items-start gap-2"><i data-lucide="clock" class="w-4 h-4 text-ptvs-navy shrink-0 mt-0.5"></i><span>${esc(shop.hours)}</span></div>
+                                <div class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ptivs-navy shrink-0 mt-0.5"></i><span>${esc(shop.address)}</span></div>
+                                <div class="flex items-start gap-2"><i data-lucide="clock" class="w-4 h-4 text-ptivs-navy shrink-0 mt-0.5"></i><span>${esc(shop.hours)}</span></div>
                             </div>
                             ${shop.note ? `<p class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl mb-4">${esc(shop.note)}</p>` : ''}
                         </div>
-                        <a href="${esc(shop.mapUrl || '#')}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-ptvs-navy hover:bg-ptvs-gold text-white text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                        <a href="${esc(shop.mapUrl || '#')}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-ptivs-navy hover:bg-ptivs-gold text-white text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm">
                             <i data-lucide="map" class="w-4 h-4"></i> 前往 Google Map 地圖
                         </a>
                     </div>
@@ -1110,21 +1110,21 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptvs-navy hover:text-amber-600 mb-5 transition">
+                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptivs-navy hover:text-amber-600 mb-5 transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
                     </button>
-                    <div class="bg-gradient-to-r from-ptvs-navy to-sky-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
+                    <div class="bg-gradient-to-r from-ptivs-navy to-sky-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
                         <h1 class="text-2xl sm:text-3xl font-black mb-2">${esc(btnInfo.title)}</h1>
                         <p class="text-sky-100 text-sm sm:text-base">${esc(btnInfo.subtitle)}</p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                        <h2 class="text-xl font-black text-ptvs-navy flex items-center gap-2">
-                            <i data-lucide="store" class="w-5 h-5 text-ptvs-gold"></i> 特約商店資訊
+                        <h2 class="text-xl font-black text-ptivs-navy flex items-center gap-2">
+                            <i data-lucide="store" class="w-5 h-5 text-ptivs-gold"></i> 特約商店資訊
                         </h2>
                         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                             ${allCats.map(cat => `
-                                <button onclick="setShopFilter('${esc(cat)}')" class="px-4 py-2 rounded-full text-sm font-bold transition shrink-0 ${currentShopFilter === cat ? 'bg-ptvs-navy text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:border-ptvs-gold'}">
+                                <button onclick="setShopFilter('${esc(cat)}')" class="px-4 py-2 rounded-full text-sm font-bold transition shrink-0 ${currentShopFilter === cat ? 'bg-ptivs-navy text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:border-ptivs-gold'}">
                                     ${esc(cat)}
                                 </button>
                             `).join('')}
@@ -1148,15 +1148,15 @@
             const btnInfo = siteData.config.buttons[2] || { title: '學生意見信箱', subtitle: '' };
 
             const cardsHTML = siteData.mailbox.map((item, idx) => `
-                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 hover:border-ptvs-gold transition flex flex-col justify-between">
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 hover:border-ptivs-gold transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-4 mb-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ptvs-gold to-amber-600 text-white flex items-center justify-center shadow-md shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ptivs-gold to-amber-600 text-white flex items-center justify-center shadow-md shrink-0">
                                 <i data-lucide="${esc(item.icon || 'mail')}" class="w-7 h-7"></i>
                             </div>
                             <div>
                                 <div class="text-xs font-extrabold text-amber-600">第 0${idx + 1} 項</div>
-                                <h3 class="text-xl font-black text-ptvs-navy">${esc(item.title)}</h3>
+                                <h3 class="text-xl font-black text-ptivs-navy">${esc(item.title)}</h3>
                             </div>
                         </div>
                         <p class="text-xs font-bold text-slate-500 mb-2">${esc(item.subtitle || '')}</p>
@@ -1164,7 +1164,7 @@
                     </div>
 
                     <div class="space-y-2.5">
-                        <a href="${esc(item.formUrl || '#')}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-ptvs-navy hover:bg-ptvs-gold text-white text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                        <a href="${esc(item.formUrl || '#')}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-ptivs-navy hover:bg-ptivs-gold text-white text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm">
                             <i data-lucide="external-link" class="w-4 h-4"></i> ${esc(item.buttonText || '開啟表單網址')}
                         </a>
                         ${item.enableEmbed && item.formUrl ? `
@@ -1181,7 +1181,7 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptvs-navy hover:text-amber-600 mb-5 transition">
+                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptivs-navy hover:text-amber-600 mb-5 transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
                     </button>
                     <div class="bg-gradient-to-r from-emerald-800 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
@@ -1207,14 +1207,14 @@
             const cards = (sec.cards || []).map(c => `
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-ptvs-navy/10 text-ptvs-navy flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-ptivs-navy/10 text-ptivs-navy flex items-center justify-center mb-4">
                             <i data-lucide="${esc(c.icon || 'info')}" class="w-6 h-6"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-ptvs-navy mb-2">${esc(c.title)}</h3>
+                        <h3 class="text-lg font-bold text-ptivs-navy mb-2">${esc(c.title)}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-5">${esc(c.description)}</p>
                     </div>
                     ${c.linkUrl ? `
-                        <a href="${esc(c.linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-ptvs-gold text-amber-800 hover:text-white text-sm font-bold transition">
+                        <a href="${esc(c.linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-ptivs-gold text-amber-800 hover:text-white text-sm font-bold transition">
                             ${esc(c.linkText || '前往連結')} <i data-lucide="external-link" class="w-4 h-4"></i>
                         </a>
                     ` : ''}
@@ -1223,10 +1223,10 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptvs-navy hover:text-amber-600 mb-5 transition">
+                    <button onclick="navigateFrontend('home')" class="inline-flex items-center gap-2 text-sm font-bold text-ptivs-navy hover:text-amber-600 mb-5 transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
                     </button>
-                    <div class="bg-gradient-to-r from-indigo-900 to-ptvs-navy rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
+                    <div class="bg-gradient-to-r from-indigo-900 to-ptivs-navy rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
                         <h1 class="text-2xl sm:text-3xl font-black mb-2">${esc(sec.title)}</h1>
                         <p class="text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed">${esc(sec.description)}</p>
                     </div>
@@ -1332,7 +1332,7 @@
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pwd = document.getElementById('admin-password-input').value.trim();
-            const targetPwd = siteData.config.adminPassword || 'ptvs2026';
+            const targetPwd = siteData.config.adminPassword || 'ptivs2026';
             if (pwd === targetPwd) {
                 isAdminLoggedIn = true;
                 document.getElementById('admin-login-view').classList.add('hidden');
@@ -1352,10 +1352,10 @@
             currentAdminTab = tab;
             document.querySelectorAll('.atab-btn').forEach(btn => {
                 if (btn.dataset.atab === tab) {
-                    btn.classList.add('bg-ptvs-navy', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-ptivs-navy', 'text-white', 'shadow-sm');
                     btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
                 } else {
-                    btn.classList.remove('bg-ptvs-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-ptivs-navy', 'text-white', 'shadow-sm');
                     btn.classList.add('text-slate-600', 'hover:bg-slate-100');
                 }
             });
@@ -1383,7 +1383,7 @@
             const cfg = siteData.config;
             return `
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in">
-                    <h2 class="text-lg font-bold text-ptvs-navy mb-4">1. 首頁與四大按鈕設定</h2>
+                    <h2 class="text-lg font-bold text-ptivs-navy mb-4">1. 首頁與四大按鈕設定</h2>
                     <form onsubmit="applyHomeConfig(event)" class="space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
@@ -1413,7 +1413,7 @@
                         </div>
 
                         <div class="pt-4 border-t border-slate-100">
-                            <h3 class="text-sm font-bold text-ptvs-navy mb-3">自訂首頁四個功能大按鈕名稱與副標題</h3>
+                            <h3 class="text-sm font-bold text-ptivs-navy mb-3">自訂首頁四個功能大按鈕名稱與副標題</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 ${cfg.buttons.map((b, i) => `
                                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
@@ -1458,7 +1458,7 @@
         function buildAdminAnnouncementsTab() {
             return `
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in space-y-6">
-                    <h2 class="text-lg font-bold text-ptvs-navy">2. 最新資訊公告管理</h2>
+                    <h2 class="text-lg font-bold text-ptivs-navy">2. 最新資訊公告管理</h2>
                     <form onsubmit="addAnnItem(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <div class="text-sm font-bold text-slate-700">新增公告</div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1469,7 +1469,7 @@
                             <input id="ann-date" type="date" value="${new Date().toISOString().split('T')[0]}" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                             <input id="ann-summary" required placeholder="首頁卡片摘要" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                             <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-                                <input id="ann-pinned" type="checkbox" class="w-4 h-4 accent-ptvs-gold"> 設為置頂公告
+                                <input id="ann-pinned" type="checkbox" class="w-4 h-4 accent-ptivs-gold"> 設為置頂公告
                             </label>
                         </div>
                         <textarea id="ann-content" rows="3" required placeholder="完整公告內文（點擊公告卡片時顯示）" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
@@ -1517,7 +1517,7 @@
         function buildAdminActivitiesTab() {
             return `
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in space-y-6">
-                    <h2 class="text-lg font-bold text-ptvs-navy">3. 活動資訊管理（圖文卡片）</h2>
+                    <h2 class="text-lg font-bold text-ptivs-navy">3. 活動資訊管理（圖文卡片）</h2>
                     <form onsubmit="addActItem(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <div class="text-sm font-bold text-slate-700">新增活動圖文</div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1528,7 +1528,7 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
                             <input id="act-image" placeholder="外部圖片網址 (https://...) 或右側上傳本機圖片" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white border border-dashed border-ptvs-gold text-xs font-bold text-amber-700 cursor-pointer hover:bg-amber-50">
+                            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white border border-dashed border-ptivs-gold text-xs font-bold text-amber-700 cursor-pointer hover:bg-amber-50">
                                 本機選取圖片（自動壓縮至 720px）
                                 <input type="file" accept="image/*" class="hidden" onchange="compressLocalImage(this, 'act-image', 'act-preview')">
                             </label>
@@ -1573,7 +1573,7 @@
                 category: document.getElementById('act-category').value.trim() || '活動資訊',
                 date: document.getElementById('act-date').value.trim(),
                 location: document.getElementById('act-location').value.trim(),
-                image: document.getElementById('act-image').value.trim() || 'https://placehold.co/800x450/0F294A/F59E0B?text=PTVS+Activity',
+                image: document.getElementById('act-image').value.trim() || 'https://placehold.co/800x450/0F294A/F59E0B?text=PTIVS+Activity',
                 linkText: document.getElementById('act-linkText').value.trim(),
                 linkUrl: document.getElementById('act-linkUrl').value.trim(),
                 summary: document.getElementById('act-summary').value.trim(),
@@ -1587,11 +1587,11 @@
             const statuses = ['研議中', '已送校務會議', '執行中', '已完成'];
             return `
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in space-y-6">
-                    <h2 class="text-lg font-bold text-ptvs-navy">4. 各提案進度管理</h2>
+                    <h2 class="text-lg font-bold text-ptivs-navy">4. 各提案進度管理</h2>
                     <form onsubmit="addPropItem(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <div class="text-sm font-bold text-slate-700">新增學生提案</div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <input id="prop-code" value="PTVS-115-0${siteData.proposals.length + 1}" required placeholder="提案編號" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-mono">
+                            <input id="prop-code" value="PTIVS-115-0${siteData.proposals.length + 1}" required placeholder="提案編號" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-mono">
                             <input id="prop-title" required placeholder="提案名稱" class="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
@@ -1601,7 +1601,7 @@
                             </select>
                             <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-slate-300">
                                 <span class="text-xs font-bold text-slate-600 shrink-0">進度：<span id="prop-new-pct">30</span>%</span>
-                                <input id="prop-progress" type="range" min="0" max="100" step="5" value="30" oninput="document.getElementById('prop-new-pct').textContent=this.value" class="w-full accent-ptvs-gold">
+                                <input id="prop-progress" type="range" min="0" max="100" step="5" value="30" oninput="document.getElementById('prop-new-pct').textContent=this.value" class="w-full accent-ptivs-gold">
                             </div>
                         </div>
                         <textarea id="prop-desc" rows="2" required placeholder="詳細處理進度說明" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
@@ -1612,7 +1612,7 @@
                         ${siteData.proposals.map((p, idx) => `
                             <div class="p-4 rounded-xl border border-slate-200 space-y-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="font-bold text-slate-800 text-sm"><span class="font-mono text-ptvs-navy mr-2">[${esc(p.code)}]</span>${esc(p.title)}</div>
+                                    <div class="font-bold text-slate-800 text-sm"><span class="font-mono text-ptivs-navy mr-2">[${esc(p.code)}]</span>${esc(p.title)}</div>
                                     <div class="flex items-center gap-1.5">
                                         <button onclick="moveItem('proposals', ${idx}, -1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">↑</button>
                                         <button onclick="moveItem('proposals', ${idx}, 1)" class="px-2 py-1 rounded bg-slate-100 text-xs font-bold">↓</button>
@@ -1624,8 +1624,8 @@
                                         ${statuses.map(s => `<option value="${s}" ${p.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                                     </select>
                                     <div class="flex items-center gap-2 flex-1 min-w-[180px]">
-                                        <span class="font-bold text-ptvs-navy w-10">${p.progress}%</span>
-                                        <input type="range" min="0" max="100" step="5" value="${p.progress}" onchange="updatePropField('${esc(p.id)}', 'progress', Number(this.value))" class="w-full accent-ptvs-gold">
+                                        <span class="font-bold text-ptivs-navy w-10">${p.progress}%</span>
+                                        <input type="range" min="0" max="100" step="5" value="${p.progress}" onchange="updatePropField('${esc(p.id)}', 'progress', Number(this.value))" class="w-full accent-ptivs-gold">
                                     </div>
                                 </div>
                             </div>
@@ -1659,7 +1659,7 @@
             const cats = ['餐飲美食', '手搖飲品', '文具生活', '其他優惠'];
             return `
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in space-y-6">
-                    <h2 class="text-lg font-bold text-ptvs-navy">5. 特約商店管理</h2>
+                    <h2 class="text-lg font-bold text-ptivs-navy">5. 特約商店管理</h2>
                     <form onsubmit="addShopItem(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <div class="text-sm font-bold text-slate-700">新增特約商店</div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1676,7 +1676,7 @@
                         <input id="sh-mapUrl" type="url" required placeholder="Google Map 網址 (https://www.google.com/maps/...)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
                             <input id="sh-image" placeholder="店面照片網址或右側上傳本機照片" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white border border-dashed border-ptvs-gold text-xs font-bold text-amber-700 cursor-pointer hover:bg-amber-50">
+                            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white border border-dashed border-ptivs-gold text-xs font-bold text-amber-700 cursor-pointer hover:bg-amber-50">
                                 本機選取店家照片（自動壓縮）
                                 <input type="file" accept="image/*" class="hidden" onchange="compressLocalImage(this, 'sh-image', 'sh-preview')">
                             </label>
@@ -1718,7 +1718,7 @@
                 address: document.getElementById('sh-address').value.trim(),
                 hours: document.getElementById('sh-hours').value.trim(),
                 mapUrl: document.getElementById('sh-mapUrl').value.trim(),
-                image: document.getElementById('sh-image').value.trim() || 'https://placehold.co/600x400/0F294A/FFFFFF?text=PTVS+Shop',
+                image: document.getElementById('sh-image').value.trim() || 'https://placehold.co/600x400/0F294A/FFFFFF?text=PTIVS+Shop',
                 note: document.getElementById('sh-note').value.trim()
             });
             saveToFirebaseCloud();
@@ -1730,10 +1730,10 @@
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 fade-in">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
-                            <h2 class="text-lg font-bold text-ptvs-navy">6. 學生意見信箱管理（可寫入表單網址與新增項目）</h2>
+                            <h2 class="text-lg font-bold text-ptivs-navy">6. 學生意見信箱管理（可寫入表單網址與新增項目）</h2>
                             <p class="text-xs text-slate-500 mt-0.5">第一項預設「意見信」、第二項「特約商店推薦」、第三項「活動提案與權益反映」</p>
                         </div>
-                        <button onclick="addMailboxSlot()" class="px-4 py-2 rounded-xl bg-ptvs-navy text-white text-xs font-bold hover:bg-slate-800 transition">
+                        <button onclick="addMailboxSlot()" class="px-4 py-2 rounded-xl bg-ptivs-navy text-white text-xs font-bold hover:bg-slate-800 transition">
                             + 新增表單項目
                         </button>
                     </div>
@@ -1764,7 +1764,7 @@
                                     <textarea id="mb-desc-${i}" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">${esc(m.description)}</textarea>
                                 </div>
                                 <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                                    <input id="mb-embed-${i}" type="checkbox" ${m.enableEmbed ? 'checked' : ''} class="w-4 h-4 accent-ptvs-gold"> 允許在網頁內直接展開內嵌填寫表單
+                                    <input id="mb-embed-${i}" type="checkbox" ${m.enableEmbed ? 'checked' : ''} class="w-4 h-4 accent-ptivs-gold"> 允許在網頁內直接展開內嵌填寫表單
                                 </label>
                             </div>
                         `).join('')}
@@ -1813,7 +1813,7 @@
                 <div class="space-y-6 fade-in">
                     <!-- 第四按鈕專區編輯 -->
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
-                        <h2 class="text-lg font-bold text-ptvs-navy">7. 第四按鈕專區設定（預設：學生會資訊站）</h2>
+                        <h2 class="text-lg font-bold text-ptivs-navy">7. 第四按鈕專區設定（預設：學生會資訊站）</h2>
                         <form onsubmit="saveCustomSectionHeader(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">專區標題</label>
@@ -1834,7 +1834,7 @@
                             </div>
                             <input id="cc-linkUrl" type="url" placeholder="連結網址（選填，https://...）" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                             <textarea id="cc-desc" rows="2" required placeholder="卡片內容說明" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-ptvs-navy text-white text-sm font-bold hover:bg-slate-800 transition">+ 新增卡片並同步</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-ptivs-navy text-white text-sm font-bold hover:bg-slate-800 transition">+ 新增卡片並同步</button>
                         </form>
 
                         <div class="space-y-2">
@@ -1852,7 +1852,7 @@
 
                     <!-- 修改密碼與備份還原 -->
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-ptvs-navy">系統安全密碼與資料備份</h3>
+                        <h3 class="text-lg font-bold text-ptivs-navy">系統安全密碼與資料備份</h3>
                         <form onsubmit="updateAdminPwd(event)" class="flex flex-col sm:flex-row gap-3 items-end bg-slate-50 p-4 rounded-xl border border-slate-200">
                             <div class="flex-1 w-full">
                                 <label class="block text-xs font-bold text-slate-600 mb-1">修改管理員後台密碼（儲存後即時同步至雲端）</label>
