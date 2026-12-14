@@ -105,9 +105,9 @@
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50">
                 <div>
                     <h3 class="text-base font-bold text-ptivs-navy flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-ptivs-gold"></i> 選擇圖標（Icon）
+                        <i data-lucide="sparkles" class="w-4 h-4 text-ptivs-gold"></i> 選擇內建圖標（Icon）
                     </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">點擊下方圖示套用，或直接輸入 Lucide 圖示英文名稱</p>
+                    <p class="text-xs text-slate-500 mt-0.5">點擊下方內建圖示套用，或直接輸入 Lucide 圖示英文名稱</p>
                 </div>
                 <button onclick="closeIconPicker()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -201,19 +201,19 @@
                     <i data-lucide="home" class="w-4 h-4 text-ptivs-gold"></i> 首頁
                 </button>
                 <button onclick="navigateFrontend('latest'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <span id="mnav-icon-0" class="inline-flex text-ptivs-gold"><i data-lucide="megaphone" class="w-4 h-4"></i></span>
+                    <span id="mnav-icon-0" class="inline-flex items-center justify-center w-4 h-4 text-ptivs-gold"><i data-lucide="megaphone" class="w-4 h-4"></i></span>
                     <span id="mnav-label-0">學生會最新資料</span>
                 </button>
                 <button onclick="navigateFrontend('shops'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <span id="mnav-icon-1" class="inline-flex text-ptivs-gold"><i data-lucide="store" class="w-4 h-4"></i></span>
+                    <span id="mnav-icon-1" class="inline-flex items-center justify-center w-4 h-4 text-ptivs-gold"><i data-lucide="store" class="w-4 h-4"></i></span>
                     <span id="mnav-label-1">本校特約商店</span>
                 </button>
                 <button onclick="navigateFrontend('mailbox'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <span id="mnav-icon-2" class="inline-flex text-ptivs-gold"><i data-lucide="mail-open" class="w-4 h-4"></i></span>
+                    <span id="mnav-icon-2" class="inline-flex items-center justify-center w-4 h-4 text-ptivs-gold"><i data-lucide="mail-open" class="w-4 h-4"></i></span>
                     <span id="mnav-label-2">學生意見信箱</span>
                 </button>
                 <button onclick="navigateFrontend('custom'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 flex items-center gap-3">
-                    <span id="mnav-icon-3" class="inline-flex text-ptivs-gold"><i data-lucide="compass" class="w-4 h-4"></i></span>
+                    <span id="mnav-icon-3" class="inline-flex items-center justify-center w-4 h-4 text-ptivs-gold"><i data-lucide="compass" class="w-4 h-4"></i></span>
                     <span id="mnav-label-3">學生會資訊站</span>
                 </button>
             </div>
@@ -299,7 +299,7 @@
                     <button onclick="saveToFirebaseCloud()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
                         <i data-lucide="cloud-upload" class="w-4 h-4"></i> 儲存並同步至雲端
                     </button>
-                    <button onclick="copyShareUrl('frontend')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+                    <button onclick="copyShareUrl()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
                         <i data-lucide="link" class="w-3.5 h-3.5 text-ptivs-gold"></i> 複製前台網址
                     </button>
                     <button onclick="exitAdminToFrontend()" class="px-3.5 py-2 rounded-xl bg-ptivs-gold hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
@@ -349,7 +349,7 @@
                     <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div id="sidebar-size-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 5%"></div>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">圖片與會徽已自動壓縮以確保低於 Firestore 單筆 1MB 上限。</p>
+                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">圖片與小圖標皆已自動壓縮以確保低於 Firestore 單筆 1MB 上限。</p>
                 </div>
             </aside>
 
@@ -379,7 +379,7 @@
         const db = getFirestore(app);
         const mainDocRef = doc(db, "ptivssa_site", "main_data");
 
-        // 內建精選圖示庫（給圖示挑選器使用）
+        // 內建精選圖示庫
         const ICON_CATALOG = [
             { name: "sun", label: "陽光會徽" },
             { name: "shield", label: "盾牌徽章" },
@@ -440,10 +440,10 @@
                 footerContact: "900 屏東縣屏東市建國路25號｜學生活動中心一樓 學生會辦公室",
                 adminPassword: "ptivs2026",
                 buttons: [
-                    { id: "latest", title: "學生會最新資料", subtitle: "校園活動資訊圖文、各提案處理進度追蹤", icon: "megaphone", gradient: "from-amber-500 to-orange-600" },
-                    { id: "shops", title: "本校特約商店", subtitle: "憑屏東高工學生證享校園周邊店家專屬優惠", icon: "store", gradient: "from-blue-700 to-sky-600" },
-                    { id: "mailbox", title: "學生意見信箱", subtitle: "意見信、特約商店推薦與學生權益反映表單", icon: "mail-open", gradient: "from-emerald-600 to-teal-600" },
-                    { id: "custom", title: "學生會資訊站", subtitle: "認識學生會組織、官方社群平台與財務徵信", icon: "compass", gradient: "from-indigo-700 to-ptivs-navy" }
+                    { id: "latest", title: "學生會最新資料", subtitle: "校園活動資訊圖文、各提案處理進度追蹤", icon: "megaphone", iconImage: "", gradient: "from-amber-500 to-orange-600" },
+                    { id: "shops", title: "本校特約商店", subtitle: "憑屏東高工學生證享校園周邊店家專屬優惠", icon: "store", iconImage: "", gradient: "from-blue-700 to-sky-600" },
+                    { id: "mailbox", title: "學生意見信箱", subtitle: "意見信、特約商店推薦與學生權益反映表單", icon: "mail-open", iconImage: "", gradient: "from-emerald-600 to-teal-600" },
+                    { id: "custom", title: "學生會資訊站", subtitle: "認識學生會組織、官方社群平台與財務徵信", icon: "compass", iconImage: "", gradient: "from-indigo-700 to-ptivs-navy" }
                 ]
             },
             announcements: [
@@ -603,6 +603,7 @@
                     title: "意見信",
                     subtitle: "校園生活建議、行政服務建言與學生會回饋",
                     icon: "mail-open",
+                    iconImage: "",
                     description: "對學校環境、教學設施、社團活動或學生會有任何想法與建議嗎？歡迎透過意見信表單告訴我們，學生會權益部將定期彙整並保密處理。",
                     formUrl: "https://docs.google.com/forms/u/0/",
                     buttonText: "前往填寫意見信表單",
@@ -613,6 +614,7 @@
                     title: "特約商店推薦",
                     subtitle: "推薦你最愛的美食、飲料或生活優惠店家",
                     icon: "store",
+                    iconImage: "",
                     description: "屏東市區有你超推的口袋名單愛店嗎？只要填寫店名與推薦原因，學生會公關部將主動前往拜訪洽談，為全校同學爭取更多學生證折扣！",
                     formUrl: "https://docs.google.com/forms/u/0/",
                     buttonText: "推薦特約商店給學生會",
@@ -623,6 +625,7 @@
                     title: "活動提案與權益反映",
                     subtitle: "許願校園活動主題或緊急學生權益協助",
                     icon: "lightbulb",
+                    iconImage: "",
                     description: "希望學生會舉辦電競比賽、音樂祭或名人講座？或是遇到需要學生會立即協助的校園權益問題？歡迎透過此專屬通道提交提案！",
                     formUrl: "https://docs.google.com/forms/u/0/",
                     buttonText: "提交活動提案／權益反映",
@@ -637,6 +640,7 @@
                     {
                         id: "card-01",
                         icon: "users",
+                        iconImage: "",
                         title: "學生會組織簡介",
                         description: "下設活動部、公關部、權益部、美宣部、總務部與文書部，每學期初皆開放全校同學報名面試加入幹部團隊。",
                         linkText: "",
@@ -645,6 +649,7 @@
                     {
                         id: "card-02",
                         icon: "instagram",
+                        iconImage: "",
                         title: "官方 Instagram 社群",
                         description: "追蹤屏東高工學生會官方 IG，第一時間掌握限時動態、活動抽獎、特約店家開箱與校園即時快訊。",
                         linkText: "前往官方 IG",
@@ -653,6 +658,7 @@
                     {
                         id: "card-03",
                         icon: "file-text",
+                        iconImage: "",
                         title: "學生會費財務徵信",
                         description: "每學期末定期公告活動經費明細與會費結餘報表，歡迎全校同學查閱並共同監督。",
                         linkText: "查看公開資料夾",
@@ -704,14 +710,16 @@
                     ...base.config,
                     ...(raw.config || {}),
                     buttons: Array.isArray(raw.config?.buttons) && raw.config.buttons.length === 4
-                        ? raw.config.buttons.map((b, i) => ({ ...base.config.buttons[i], ...b }))
+                        ? raw.config.buttons.map((b, i) => ({ iconImage: "", ...base.config.buttons[i], ...b }))
                         : base.config.buttons
                 },
                 announcements: Array.isArray(raw.announcements) ? raw.announcements : base.announcements,
                 activities: Array.isArray(raw.activities) ? raw.activities : base.activities,
                 proposals: Array.isArray(raw.proposals) ? raw.proposals : base.proposals,
                 shops: Array.isArray(raw.shops) ? raw.shops : base.shops,
-                mailbox: Array.isArray(raw.mailbox) ? raw.mailbox : base.mailbox,
+                mailbox: Array.isArray(raw.mailbox)
+                    ? raw.mailbox.map(m => ({ iconImage: "", ...m }))
+                    : base.mailbox,
                 customSection: {
                     ...base.customSection,
                     ...(raw.customSection || {})
@@ -722,6 +730,7 @@
                 else if (Array.isArray(raw.customSection?.links)) merged.customSection.cards = raw.customSection.links;
                 else merged.customSection.cards = base.customSection.cards;
             }
+            merged.customSection.cards = merged.customSection.cards.map(c => ({ iconImage: "", ...c }));
             return merged;
         }
 
@@ -788,7 +797,7 @@
             }
         }
 
-        // 圖片自動壓縮（會徽保留透明 PNG；活動與商店照片轉 JPEG）
+        // 圖片自動壓縮（會徽與小圖標保留透明 PNG；活動與商店照片轉 JPEG）
         function compressImageFile(file, maxSide = 800, preserveAlpha = false) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -819,9 +828,9 @@
                         let dataUrl = preserveAlpha
                             ? canvas.toDataURL("image/png")
                             : canvas.toDataURL("image/jpeg", 0.72);
-                        // 若 PNG 會徽過大，改轉 WebP 或 JPEG 避免超出 Firestore 限制
-                        if (preserveAlpha && dataUrl.length > 140000) {
-                            dataUrl = canvas.toDataURL("image/webp", 0.82);
+                        const maxBytes = maxSide <= 180 ? 55000 : 140000;
+                        if (preserveAlpha && dataUrl.length > maxBytes) {
+                            dataUrl = canvas.toDataURL("image/webp", 0.8);
                         }
                         resolve(dataUrl);
                     };
@@ -839,7 +848,6 @@
             const logoUrl = safeUrl(cfg.siteLogo);
             const fallbackIcon = escapeHtml(cfg.siteIcon || "sun");
 
-            // 標題與頁尾文字
             document.title = `${cfg.siteTitle || "屏東高工學生會"} | ${cfg.termBadge || "國立屏東高級工業職業學校學生會"}`;
             const headerTitle = document.getElementById("header-site-title");
             if (headerTitle) headerTitle.textContent = cfg.siteTitle || "屏東高工學生會";
@@ -848,7 +856,6 @@
             const footerContact = document.getElementById("footer-contact-text");
             if (footerContact) footerContact.textContent = cfg.footerContact || "";
 
-            // 頁首、頁尾、登入頁、後台頂部 Logo
             const headerLogo = document.getElementById("header-logo-box");
             const footerLogo = document.getElementById("footer-logo-box");
             const loginLogo = document.getElementById("login-logo-box");
@@ -890,14 +897,19 @@
                 }
             }
 
-            // 同步導覽列名稱與手機版選單圖示
+            // 同步導覽列名稱與手機版選單小圖標（優先使用上傳的小圖標圖片）
             (cfg.buttons || []).forEach((btn, idx) => {
                 const navEl = document.getElementById(`nav-label-${idx}`);
                 const mnavEl = document.getElementById(`mnav-label-${idx}`);
                 const mIconEl = document.getElementById(`mnav-icon-${idx}`);
                 if (navEl) navEl.textContent = btn.title;
                 if (mnavEl) mnavEl.textContent = btn.title;
-                if (mIconEl) mIconEl.innerHTML = `<i data-lucide="${escapeHtml(btn.icon || "circle")}" class="w-4 h-4"></i>`;
+                if (mIconEl) {
+                    const customImg = safeUrl(btn.iconImage);
+                    mIconEl.innerHTML = customImg
+                        ? `<img src="${escapeHtml(customImg)}" alt="" class="w-4 h-4 object-contain rounded-sm bg-white/90 p-0.5">`
+                        : `<i data-lucide="${escapeHtml(btn.icon || "circle")}" class="w-4 h-4"></i>`;
+                }
             });
             refreshIcons();
         }
@@ -1079,21 +1091,27 @@
                 <!-- 四大核心按鈕 -->
                 <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 fade-in">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        ${(cfg.buttons || []).map(btn => `
+                        ${(cfg.buttons || []).map(btn => {
+                            const customImg = safeUrl(btn.iconImage);
+                            return `
                             <button onclick="navigateFrontend('${escapeHtml(btn.id)}')"
                                 class="group text-left bg-white rounded-2xl p-5 shadow-md hover:shadow-xl border border-slate-100 transition-all hover:-translate-y-1 flex flex-col justify-between">
                                 <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${escapeHtml(btn.gradient || "from-amber-500 to-orange-600")} text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
-                                        <i data-lucide="${escapeHtml(btn.icon || "circle")}" class="w-6 h-6"></i>
-                                    </div>
+                                    ${customImg
+                                        ? `<div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-sm mb-4 group-hover:scale-105 transition-transform overflow-hidden p-1.5">
+                                               <img src="${escapeHtml(customImg)}" alt="${escapeHtml(btn.title)}" class="w-full h-full object-contain rounded-xl">
+                                           </div>`
+                                        : `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${escapeHtml(btn.gradient || "from-amber-500 to-orange-600")} text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                                               <i data-lucide="${escapeHtml(btn.icon || "circle")}" class="w-6 h-6"></i>
+                                           </div>`}
                                     <h2 class="text-lg font-bold text-ptivs-navy mb-1.5 group-hover:text-ptivs-blue transition">${escapeHtml(btn.title)}</h2>
                                     <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(btn.subtitle)}</p>
                                 </div>
                                 <div class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-ptivs-amber">
                                     前往查看 <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
                                 </div>
-                            </button>
-                        `).join("")}
+                            </button>`;
+                        }).join("")}
                     </div>
                 </section>
 
@@ -1151,6 +1169,14 @@
             currentLatestTab = tab;
             renderFrontend();
         };
+
+        function buildPageTitleIconHtml(btnInfo, fallbackIcon) {
+            const customImg = safeUrl(btnInfo?.iconImage);
+            if (customImg) {
+                return `<img src="${escapeHtml(customImg)}" alt="" class="w-8 h-8 object-contain rounded-lg bg-white border border-slate-200 p-0.5 shrink-0">`;
+            }
+            return `<i data-lucide="${escapeHtml(btnInfo?.icon || fallbackIcon)}" class="w-7 h-7 text-ptivs-gold shrink-0"></i>`;
+        }
 
         function buildLatestHtml() {
             const btnInfo = siteData.config.buttons?.[0] || { title: "學生會最新資料", subtitle: "" };
@@ -1226,7 +1252,7 @@
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
                     <div class="mb-6">
                         <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            <i data-lucide="${escapeHtml(btnInfo.icon || "megaphone")}" class="w-7 h-7 text-ptivs-gold"></i>
+                            ${buildPageTitleIconHtml(btnInfo, "megaphone")}
                             ${escapeHtml(btnInfo.title)}
                         </h1>
                         <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
@@ -1265,7 +1291,7 @@
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
                     <div class="mb-6">
                         <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            <i data-lucide="${escapeHtml(btnInfo.icon || "store")}" class="w-7 h-7 text-ptivs-gold"></i>
+                            ${buildPageTitleIconHtml(btnInfo, "store")}
                             ${escapeHtml(btnInfo.title)}
                         </h1>
                         <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
@@ -1321,7 +1347,7 @@
                 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
                     <div class="mb-6">
                         <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            <i data-lucide="${escapeHtml(btnInfo.icon || "mail-open")}" class="w-7 h-7 text-ptivs-gold"></i>
+                            ${buildPageTitleIconHtml(btnInfo, "mail-open")}
                             ${escapeHtml(btnInfo.title)}
                         </h1>
                         <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
@@ -1329,11 +1355,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         ${siteData.mailbox.map(m => {
                             const formHref = safeUrl(m.formUrl);
+                            const customImg = safeUrl(m.iconImage);
                             return `
                             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                                    <i data-lucide="${escapeHtml(m.icon || "mail-open")}" class="w-6 h-6"></i>
-                                </div>
+                                ${customImg
+                                    ? `<div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mb-4 overflow-hidden p-1.5 shadow-sm">
+                                           <img src="${escapeHtml(customImg)}" alt="${escapeHtml(m.title)}" class="w-full h-full object-contain rounded-xl">
+                                       </div>`
+                                    : `<div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                                           <i data-lucide="${escapeHtml(m.icon || "mail-open")}" class="w-6 h-6"></i>
+                                       </div>`}
                                 <h2 class="text-lg font-bold text-ptivs-navy mb-1">${escapeHtml(m.title)}</h2>
                                 <p class="text-xs font-medium text-emerald-700 mb-3">${escapeHtml(m.subtitle)}</p>
                                 <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">${escapeHtml(m.description)}</p>
@@ -1358,7 +1389,7 @@
                 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
                     <div class="bg-gradient-to-br from-ptivs-navy to-slate-800 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-lg">
                         <h1 class="text-2xl sm:text-3xl font-black flex items-center gap-3 mb-2">
-                            <i data-lucide="${escapeHtml(btnInfo.icon || "compass")}" class="w-7 h-7 text-ptivs-gold"></i>
+                            ${buildPageTitleIconHtml(btnInfo, "compass")}
                             ${escapeHtml(sec.title || "學生會資訊站")}
                         </h1>
                         <p class="text-amber-300 text-sm font-medium mb-3">${escapeHtml(sec.subtitle || "")}</p>
@@ -1368,11 +1399,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         ${cards.map(c => {
                             const href = safeUrl(c.linkUrl);
+                            const customImg = safeUrl(c.iconImage);
                             return `
                             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-                                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
-                                    <i data-lucide="${escapeHtml(c.icon || "info")}" class="w-5 h-5"></i>
-                                </div>
+                                ${customImg
+                                    ? `<div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-4 overflow-hidden p-1 shadow-sm">
+                                           <img src="${escapeHtml(customImg)}" alt="${escapeHtml(c.title)}" class="w-full h-full object-contain rounded-lg">
+                                       </div>`
+                                    : `<div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
+                                           <i data-lucide="${escapeHtml(c.icon || "info")}" class="w-5 h-5"></i>
+                                       </div>`}
                                 <h3 class="text-lg font-bold text-ptivs-navy mb-2">${escapeHtml(c.title)}</h3>
                                 <p class="text-sm text-slate-600 leading-relaxed flex-1 whitespace-pre-line">${escapeHtml(c.description || "")}</p>
                                 ${href ? `
@@ -1491,6 +1527,44 @@
         };
 
         // =================================================================
+        // 共用小圖標上傳與移除函式（支援四大按鈕、意見信箱、資訊站卡片）
+        // =================================================================
+        window.handleIconImageUpload = async function(targetType, idx, input) {
+            const file = input.files?.[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 160, true);
+                if (targetType === "button") {
+                    siteData.config.buttons[idx].iconImage = dataUrl;
+                    applyBrandAndChrome();
+                } else if (targetType === "mailbox") {
+                    siteData.mailbox[idx].iconImage = dataUrl;
+                } else if (targetType === "card") {
+                    siteData.customSection.cards[idx].iconImage = dataUrl;
+                }
+                markAdminDirty();
+                renderAdminMain();
+                showToast("小圖標圖片已載入，請點擊右上角「儲存並同步至雲端」");
+            } catch (err) {
+                showToast(err.message || "小圖標圖片處理失敗", "error");
+            }
+        };
+
+        window.clearIconImage = function(targetType, idx) {
+            if (targetType === "button") {
+                siteData.config.buttons[idx].iconImage = "";
+                applyBrandAndChrome();
+            } else if (targetType === "mailbox") {
+                siteData.mailbox[idx].iconImage = "";
+            } else if (targetType === "card") {
+                siteData.customSection.cards[idx].iconImage = "";
+            }
+            markAdminDirty();
+            renderAdminMain();
+            showToast("已移除自訂小圖標圖片，改用內建圖示", "info");
+        };
+
+        // =================================================================
         // 後台各分頁渲染與操作
         // =================================================================
         window.switchAdminTab = function(tab) {
@@ -1524,15 +1598,13 @@
             const logoUrl = safeUrl(cfg.siteLogo);
             return `
                 <div class="space-y-6 fade-in">
-                    <!-- 會徽與分頁小圖示設定（新功能） -->
+                    <!-- 網站會徽與分頁小圖示設定 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div>
-                                <h2 class="text-lg font-bold text-ptivs-navy flex items-center gap-2">
-                                    <i data-lucide="image-plus" class="w-5 h-5 text-ptivs-gold"></i> 網站會徽 Logo 與分頁小圖示
-                                </h2>
-                                <p class="text-xs text-slate-500 mt-0.5">上傳會徽後，前台導覽列、頁尾、登入頁與瀏覽器分頁圖示（Favicon）將同步更新</p>
-                            </div>
+                        <div class="mb-4">
+                            <h2 class="text-lg font-bold text-ptivs-navy flex items-center gap-2">
+                                <i data-lucide="image-plus" class="w-5 h-5 text-ptivs-gold"></i> 網站會徽 Logo 與分頁小圖示
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">上傳會徽後，前台導覽列、頁尾、登入頁與瀏覽器分頁圖示（Favicon）將同步更新</p>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
@@ -1603,23 +1675,43 @@
                         </div>
                     </div>
 
-                    <!-- 四大功能按鈕與圖示設定 -->
+                    <!-- 四大功能按鈕與小圖標設定（支援上傳圖片與內建圖示） -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
-                        <h2 class="text-lg font-bold text-ptivs-navy">首頁四大功能按鈕與圖標設定</h2>
+                        <div>
+                            <h2 class="text-lg font-bold text-ptivs-navy">首頁四大功能按鈕與小圖標設定</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">可為每個按鈕上傳專屬小圖標圖片（同步套用至手機選單與各分頁標題）或切換內建圖示</p>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${(cfg.buttons || []).map((b, idx) => `
+                            ${(cfg.buttons || []).map((b, idx) => {
+                                const btnImg = safeUrl(b.iconImage);
+                                return `
                                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
-                                    <div class="flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex items-center gap-2.5">
-                                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${escapeHtml(b.gradient || "from-amber-500 to-orange-600")} text-white flex items-center justify-center shadow-sm">
-                                                <i data-lucide="${escapeHtml(b.icon || "circle")}" class="w-5 h-5"></i>
-                                            </div>
+                                            ${btnImg
+                                                ? `<div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden p-1">
+                                                       <img src="${escapeHtml(btnImg)}" alt="" class="w-full h-full object-contain rounded-lg">
+                                                   </div>`
+                                                : `<div class="w-11 h-11 rounded-xl bg-gradient-to-br ${escapeHtml(b.gradient || "from-amber-500 to-orange-600")} text-white flex items-center justify-center shadow-sm">
+                                                       <i data-lucide="${escapeHtml(b.icon || "circle")}" class="w-5 h-5"></i>
+                                                   </div>`}
                                             <span class="text-xs font-bold text-slate-500">按鈕 #${idx + 1}</span>
                                         </div>
-                                        <button type="button" onclick="pickButtonIcon(${idx})"
-                                            class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-ptivs-gold text-xs font-bold text-ptivs-navy inline-flex items-center gap-1.5 transition">
-                                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ptivs-gold"></i> 更換圖示
-                                        </button>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1 transition">
+                                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳圖標
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleIconImageUpload('button', ${idx}, this)">
+                                            </label>
+                                            <button type="button" onclick="pickButtonIcon(${idx})"
+                                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-ptivs-gold text-xs font-bold text-ptivs-navy inline-flex items-center gap-1 transition">
+                                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ptivs-gold"></i> 內建圖示
+                                            </button>
+                                            ${btnImg ? `
+                                                <button type="button" onclick="clearIconImage('button', ${idx})"
+                                                    class="px-2 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
+                                                    移除圖片
+                                                </button>` : ""}
+                                        </div>
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-500 mb-1">按鈕名稱</label>
@@ -1631,8 +1723,13 @@
                                         <input type="text" value="${escapeHtml(b.subtitle)}" oninput="updateButtonField(${idx}, 'subtitle', this.value)"
                                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
                                     </div>
-                                </div>
-                            `).join("")}
+                                    <div>
+                                        <input type="text" value="${escapeHtml(b.iconImage || "")}" oninput="updateButtonField(${idx}, 'iconImage', this.value); applyBrandAndChrome()"
+                                            placeholder="或貼上外部小圖標圖片網址（選填）"
+                                            class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px] bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
+                                    </div>
+                                </div>`;
+                            }).join("")}
                         </div>
                     </div>
                 </div>
@@ -1676,6 +1773,7 @@
         window.pickButtonIcon = function(idx) {
             window.openIconPicker((iconName) => {
                 siteData.config.buttons[idx].icon = iconName;
+                siteData.config.buttons[idx].iconImage = "";
                 markAdminDirty();
                 applyBrandAndChrome();
                 renderAdminMain();
@@ -1971,7 +2069,7 @@
             });
         };
 
-        // --- 6. 意見信箱管理（含圖示更換） ---
+        // --- 6. 意見信箱管理（支援上傳小圖標圖片與內建圖示） ---
         function buildAdminMailboxHtml() {
             return `
                 <div class="space-y-4 fade-in">
@@ -1981,17 +2079,32 @@
                             <i data-lucide="plus" class="w-4 h-4"></i> 新增表單通道
                         </button>
                     </div>
-                    ${siteData.mailbox.map((m, idx) => `
+                    ${siteData.mailbox.map((m, idx) => {
+                        const mImg = safeUrl(m.iconImage);
+                        return `
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                        <i data-lucide="${escapeHtml(m.icon || "mail-open")}" class="w-5 h-5"></i>
-                                    </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${mImg
+                                        ? `<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-1 shadow-sm">
+                                               <img src="${escapeHtml(mImg)}" alt="" class="w-full h-full object-contain rounded-lg">
+                                           </div>`
+                                        : `<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                               <i data-lucide="${escapeHtml(m.icon || "mail-open")}" class="w-5 h-5"></i>
+                                           </div>`}
+                                    <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1 transition">
+                                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳圖標
+                                        <input type="file" accept="image/*" class="hidden" onchange="handleIconImageUpload('mailbox', ${idx}, this)">
+                                    </label>
                                     <button type="button" onclick="pickMailboxIcon(${idx})"
                                         class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-xs font-bold text-ptivs-navy inline-flex items-center gap-1 transition">
-                                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ptivs-gold"></i> 更換圖示
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ptivs-gold"></i> 內建圖示
                                     </button>
+                                    ${mImg ? `
+                                        <button type="button" onclick="clearIconImage('mailbox', ${idx})"
+                                            class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
+                                            移除圖片
+                                        </button>` : ""}
                                 </div>
                                 <button onclick="deleteMailbox(${idx})" class="text-xs text-red-600 hover:underline font-bold">刪除</button>
                             </div>
@@ -2009,8 +2122,10 @@
                                 <input type="text" value="${escapeHtml(m.formUrl)}" oninput="updateMailbox(${idx}, 'formUrl', this.value)" placeholder="Google 表單網址"
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
-                        </div>
-                    `).join("")}
+                            <input type="text" value="${escapeHtml(m.iconImage || "")}" oninput="updateMailbox(${idx}, 'iconImage', this.value)" placeholder="或貼上外部小圖標圖片網址（選填）"
+                                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px]">
+                        </div>`;
+                    }).join("")}
                 </div>
             `;
         }
@@ -2018,6 +2133,7 @@
         window.pickMailboxIcon = function(idx) {
             window.openIconPicker((iconName) => {
                 siteData.mailbox[idx].icon = iconName;
+                siteData.mailbox[idx].iconImage = "";
                 markAdminDirty();
                 renderAdminMain();
                 showToast(`已更換信箱圖示為 ${iconName}`);
@@ -2029,6 +2145,7 @@
                 title: "新表單通道",
                 subtitle: "副標題說明",
                 icon: "mail-open",
+                iconImage: "",
                 description: "請輸入此通道的用途說明...",
                 formUrl: "https://docs.google.com/forms/",
                 buttonText: "前往填寫表單"
@@ -2045,7 +2162,7 @@
             });
         };
 
-        // --- 7. 第四專區與系統設定（含卡片圖示更換、密碼與 JSON 備份） ---
+        // --- 7. 第四專區與系統設定（支援上傳小圖標圖片、密碼與 JSON 備份） ---
         function buildAdminSystemHtml() {
             const sec = siteData.customSection;
             const cards = Array.isArray(sec.cards) ? sec.cards : [];
@@ -2068,17 +2185,32 @@
                             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">${escapeHtml(sec.intro || "")}</textarea>
 
                         <div class="space-y-3 pt-2">
-                            ${cards.map((c, idx) => `
+                            ${cards.map((c, idx) => {
+                                const cImg = safeUrl(c.iconImage);
+                                return `
                                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
-                                    <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-2">
-                                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                                                <i data-lucide="${escapeHtml(c.icon || "info")}" class="w-4 h-4"></i>
-                                            </span>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            ${cImg
+                                                ? `<span class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-1 shadow-sm">
+                                                       <img src="${escapeHtml(cImg)}" alt="" class="w-full h-full object-contain rounded">
+                                                   </span>`
+                                                : `<span class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                                                       <i data-lucide="${escapeHtml(c.icon || "info")}" class="w-4 h-4"></i>
+                                                   </span>`}
+                                            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1 transition">
+                                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳圖標
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleIconImageUpload('card', ${idx}, this)">
+                                            </label>
                                             <button type="button" onclick="pickCustomCardIcon(${idx})"
-                                                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-ptivs-navy">
-                                                更換圖示
+                                                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-ptivs-navy inline-flex items-center gap-1">
+                                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-ptivs-gold"></i> 內建圖示
                                             </button>
+                                            ${cImg ? `
+                                                <button type="button" onclick="clearIconImage('card', ${idx})"
+                                                    class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
+                                                    移除圖片
+                                                </button>` : ""}
                                         </div>
                                         <button onclick="deleteCustomCard(${idx})" class="text-xs text-red-600 font-bold hover:underline">刪除</button>
                                     </div>
@@ -2092,8 +2224,10 @@
                                         <input type="text" value="${escapeHtml(c.linkUrl || "")}" oninput="updateCustomCard(${idx}, 'linkUrl', this.value)" placeholder="連結網址（選填）"
                                             class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                                     </div>
-                                </div>
-                            `).join("")}
+                                    <input type="text" value="${escapeHtml(c.iconImage || "")}" oninput="updateCustomCard(${idx}, 'iconImage', this.value)" placeholder="或貼上外部小圖標圖片網址（選填）"
+                                        class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px] bg-white">
+                                </div>`;
+                            }).join("")}
                         </div>
                     </div>
 
@@ -2131,7 +2265,7 @@
 
         window.updateCustomSectionField = function(field, val) { siteData.customSection[field] = val; markAdminDirty(); };
         window.addCustomCard = function() {
-            siteData.customSection.cards.push({ id: "card-" + Date.now(), icon: "info", title: "新資訊項目", description: "請輸入內容...", linkText: "", linkUrl: "" });
+            siteData.customSection.cards.push({ id: "card-" + Date.now(), icon: "info", iconImage: "", title: "新資訊項目", description: "請輸入內容...", linkText: "", linkUrl: "" });
             markAdminDirty();
             renderAdminMain();
         };
@@ -2144,6 +2278,7 @@
         window.pickCustomCardIcon = function(idx) {
             window.openIconPicker((iconName) => {
                 siteData.customSection.cards[idx].icon = iconName;
+                siteData.customSection.cards[idx].iconImage = "";
                 markAdminDirty();
                 renderAdminMain();
                 showToast(`已更換卡片圖示為 ${iconName}`);
