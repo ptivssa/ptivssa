@@ -150,7 +150,9 @@
                 </div>
             </div>
             <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex justify-end">
-                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-ptivs-navy text-white text-sm font-medium hover:bg-slate-800 transition">關閉視窗</button>
+                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-ptivs-navy text-white text-sm font-medium hover:bg-slate-800 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回頁面
+                </button>
             </div>
         </div>
     </div>
@@ -163,12 +165,11 @@
         <header class="sticky top-0 z-40 bg-ptivs-navy/95 backdrop-blur-md text-white shadow-md border-b border-white/10">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex items-center justify-between h-16">
-                    <!-- 學生會標誌與名稱 -->
                     <button onclick="navigateFrontend('home')" class="flex items-center gap-3 text-left group">
                         <div id="header-logo-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-ptivs-gold to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0">
                             <i data-lucide="sun" class="w-5 h-5 text-white"></i>
                         </div>
-                        <div>
+                        <div id="header-title-wrap">
                             <div id="header-site-title" class="font-bold text-base sm:text-lg tracking-wide leading-tight">屏東高工學生會</div>
                             <div class="flex items-center gap-2 text-[11px] text-amber-300/90 font-medium">
                                 <span>PTIVS STUDENT UNION</span>
@@ -179,7 +180,6 @@
                         </div>
                     </button>
 
-                    <!-- 桌面版導覽選單 -->
                     <nav class="hidden lg:flex items-center gap-1">
                         <button onclick="navigateFrontend('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition">首頁</button>
                         <button onclick="navigateFrontend('latest')" data-nav="latest" id="nav-label-0" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition">學生會最新資料</button>
@@ -188,7 +188,6 @@
                         <button onclick="navigateFrontend('custom')" data-nav="custom" id="nav-label-3" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition">學生會資訊站</button>
                     </nav>
 
-                    <!-- 手機版選單開關 -->
                     <button onclick="toggleMobileNav()" class="lg:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="切換導覽選單">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
@@ -261,9 +260,6 @@
                     <label class="block text-sm font-bold text-slate-700 mb-1.5">管理員密碼</label>
                     <input type="password" id="admin-password-input" required placeholder="請輸入管理員密碼"
                         class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-ptivs-gold focus:border-ptivs-gold outline-none transition">
-                    <p class="text-xs text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 mt-2">
-                        初次預設密碼：<strong class="font-mono select-all">ptivs2026</strong>（登入後可於「第四專區與系統設定」修改）
-                    </p>
                 </div>
                 <div id="login-error-msg" class="hidden text-sm text-red-600 bg-red-50 px-3 py-2 rounded-xl border border-red-200"></div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-ptivs-gold to-amber-600 text-white font-bold shadow-md hover:brightness-105 transition">
@@ -280,7 +276,6 @@
     <!-- 管理員後台端 (CMS) -->
     <!-- ===================================================================== -->
     <div id="admin-view" class="hidden min-h-screen flex-col bg-slate-100">
-        <!-- 後台頂部工具列 -->
         <header class="sticky top-0 z-40 bg-ptivs-navy text-white shadow-md">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
@@ -312,9 +307,7 @@
             </div>
         </header>
 
-        <!-- 後台主內容區 -->
         <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col lg:flex-row gap-6 p-4 sm:p-6">
-            <!-- 左側選單 -->
             <aside class="lg:w-64 shrink-0">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex lg:flex-col gap-1 overflow-x-auto no-scrollbar">
                     <button onclick="switchAdminTab('home')" data-atab="home" class="atab-btn shrink-0 flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
@@ -340,30 +333,33 @@
                     </button>
                 </div>
 
-                <!-- 雲端容量狀態卡 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mt-4">
-                    <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
-                        <span>雲端資料總容量</span>
+                <!-- 雲端容量狀態卡（分檔擴容版） -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mt-4 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                        <span>主設定檔大小</span>
                         <span id="sidebar-size-text" class="text-ptivs-navy">0 KB / 950 KB</span>
                     </div>
                     <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div id="sidebar-size-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 5%"></div>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">圖片與小圖標皆已自動壓縮以確保低於 Firestore 單筆 1MB 上限。</p>
+                    <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-600">獨立媒體庫圖片</span>
+                        <span id="sidebar-media-count" class="font-bold text-emerald-700">0 張（免費 1 GB）</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">已啟用分檔儲存：每張上傳圖片皆獨立存放，不再佔用主設定檔 950 KB 額度。</p>
                 </div>
             </aside>
 
-            <!-- 右側編輯面板 -->
             <main id="admin-main" class="flex-1 min-w-0"></main>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- Firebase v11.0.2 ES Module 與完整前後台即時同步邏輯 -->
+    <!-- Firebase v11.0.2 ES Module 與獨立分檔媒體庫同步邏輯 -->
     <!-- ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
         // 專屬 Firebase 連線設定
         const firebaseConfig = {
@@ -377,7 +373,15 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const mainDocRef = doc(db, "ptivssa_site", "main_data");
+        const SITE_COLLECTION = "ptivssa_site";
+        const mainDocRef = doc(db, SITE_COLLECTION, "main_data");
+
+        // 獨立媒體庫快取與待上傳佇列
+        const CLOUD_IMG_PREFIX = "cloud_img:";
+        const mediaCache = new Map();
+        const pendingMediaUploads = new Map();
+        const pendingMediaDeletes = new Set();
+        const loadingMediaIds = new Set();
 
         // 內建精選圖示庫
         const ICON_CATALOG = [
@@ -431,12 +435,22 @@
         const DEFAULT_SITE_DATA = {
             config: {
                 siteTitle: "屏東高工學生會",
+                showHeaderTitle: true,
                 siteLogo: "",
                 siteIcon: "sun",
                 termBadge: "國立屏東高級工業職業學校學生會",
+                showTermBadge: true,
                 heroTitle: "南國陽光・屏工青春",
+                showHeroTitle: true,
                 heroSubtitle: "串聯校園最新活動資訊、提案處理進度、特約商店學生證優惠與學生意見反映管道，打造更有溫度的屏東高工校園。",
+                showHeroSubtitle: true,
                 marqueeText: "📢 歡迎來到屏東高工學生會官方網站！憑本校有效學生證至校門口及屏東市區特約商店消費即享專屬優惠，最新活動與提案進度即時更新中！",
+                showMarquee: true,
+                showSectionTitles: true,
+                showSubpageTitles: true,
+                heroSlides: [],
+                heroSlideInterval: 5,
+                heroOverlayOpacity: 45,
                 footerContact: "900 屏東縣屏東市建國路25號｜學生活動中心一樓 學生會辦公室",
                 adminPassword: "ptivs2026",
                 buttons: [
@@ -669,7 +683,7 @@
         };
 
         // =================================================================
-        // 狀態管理
+        // 狀態管理與頁面返回歷史紀錄
         // =================================================================
         let siteData = structuredClone(DEFAULT_SITE_DATA);
         let currentFrontendPage = "home";
@@ -680,6 +694,132 @@
         let isAdminLoggedIn = sessionStorage.getItem("ptivs_admin_auth") === "1";
         let isAdminDirty = false;
         let iconPickerCallback = null;
+
+        // 站內頁面返回歷史堆疊
+        const frontendHistory = [];
+
+        // 主視覺背景幻燈片狀態
+        let currentHeroSlideIndex = 0;
+        let heroSlideTimer = null;
+
+        // =================================================================
+        // 獨立分檔媒體庫解析與載入邏輯
+        // =================================================================
+        function isCloudImgRef(val) {
+            return typeof val === "string" && val.startsWith(CLOUD_IMG_PREFIX);
+        }
+
+        function getCloudMediaId(val) {
+            return isCloudImgRef(val) ? val.slice(CLOUD_IMG_PREFIX.length) : "";
+        }
+
+        function createCloudImgRef(dataUrl) {
+            const mediaId = "img_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+            mediaCache.set(mediaId, dataUrl);
+            pendingMediaUploads.set(mediaId, dataUrl);
+            return CLOUD_IMG_PREFIX + mediaId;
+        }
+
+        function trackReplacedMediaRef(oldVal) {
+            const mediaId = getCloudMediaId(oldVal);
+            if (mediaId) {
+                pendingMediaUploads.delete(mediaId);
+                pendingMediaDeletes.add(mediaId);
+            }
+        }
+
+        function collectAllCloudMediaIds(data) {
+            const ids = new Set();
+            const check = (v) => {
+                const id = getCloudMediaId(v);
+                if (id) ids.add(id);
+            };
+            check(data?.config?.siteLogo);
+            (data?.config?.heroSlides || []).forEach(s => check(s?.image));
+            (data?.config?.buttons || []).forEach(b => check(b.iconImage));
+            (data?.activities || []).forEach(a => check(a.image));
+            (data?.shops || []).forEach(s => check(s.image));
+            (data?.mailbox || []).forEach(m => check(m.iconImage));
+            (data?.customSection?.cards || []).forEach(c => check(c.iconImage));
+            return ids;
+        }
+
+        const LOADING_PLACEHOLDER_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='100%25' height='100%25' fill='%23f1f5f9'/%3E%3C/svg%3E";
+
+        function resolveImg(rawVal) {
+            const trimmed = String(rawVal || "").trim();
+            if (!trimmed) return "";
+            if (isCloudImgRef(trimmed)) {
+                const mediaId = getCloudMediaId(trimmed);
+                if (mediaCache.has(mediaId)) {
+                    return mediaCache.get(mediaId);
+                }
+                queueCloudMediaFetch(mediaId);
+                return LOADING_PLACEHOLDER_SVG;
+            }
+            if (/^(https?:\/\/|mailto:|data:image\/)/i.test(trimmed)) return trimmed;
+            return "";
+        }
+
+        let mediaFetchTimer = null;
+        const fetchQueue = new Set();
+
+        function queueCloudMediaFetch(mediaId) {
+            if (!mediaId || mediaCache.has(mediaId) || loadingMediaIds.has(mediaId)) return;
+            fetchQueue.add(mediaId);
+            clearTimeout(mediaFetchTimer);
+            mediaFetchTimer = setTimeout(flushCloudMediaFetch, 20);
+        }
+
+        async function flushCloudMediaFetch() {
+            const ids = Array.from(fetchQueue);
+            fetchQueue.clear();
+            if (!ids.length) return;
+            ids.forEach(id => loadingMediaIds.add(id));
+
+            let loadedAny = false;
+            await Promise.all(ids.map(async (id) => {
+                try {
+                    const snap = await getDoc(doc(db, SITE_COLLECTION, id));
+                    if (snap.exists() && snap.data()?.dataUrl) {
+                        mediaCache.set(id, snap.data().dataUrl);
+                        loadedAny = true;
+                    } else {
+                        mediaCache.set(id, "");
+                    }
+                } catch (err) {
+                    console.warn("讀取獨立媒體失敗:", id, err);
+                } finally {
+                    loadingMediaIds.delete(id);
+                }
+            }));
+
+            if (loadedAny) {
+                applyBrandAndChrome();
+                renderFrontend();
+                const adminVisible = !document.getElementById("admin-view").classList.contains("hidden");
+                if (adminVisible) renderAdminMain();
+            }
+        }
+
+        function migrateInlineImagesToSplitDocs(data) {
+            let migratedCount = 0;
+            const convertField = (obj, key) => {
+                if (!obj || typeof obj[key] !== "string") return;
+                if (obj[key].startsWith("data:image/")) {
+                    obj[key] = createCloudImgRef(obj[key]);
+                    migratedCount++;
+                }
+            };
+            convertField(data.config, "siteLogo");
+            (data.config.heroSlides || []).forEach(s => convertField(s, "image"));
+            (data.config.buttons || []).forEach(b => convertField(b, "iconImage"));
+            (data.activities || []).forEach(a => convertField(a, "image"));
+            (data.shops || []).forEach(s => convertField(s, "image"));
+            (data.mailbox || []).forEach(m => convertField(m, "iconImage"));
+            (data.customSection?.cards || []).forEach(c => convertField(c, "iconImage"));
+            return migratedCount;
+        }
 
         // =================================================================
         // 工具函式
@@ -693,24 +833,43 @@
                 .replace(/'/g, "&#39;");
         }
 
-        function safeUrl(url) {
+        function safeLinkUrl(url) {
             const trimmed = String(url || "").trim();
             if (!trimmed) return "";
-            if (/^(https?:\/\/|mailto:|data:image\/)/i.test(trimmed)) return trimmed;
+            if (/^(https?:\/\/|mailto:)/i.test(trimmed)) return trimmed;
             return "";
         }
 
         function normalizeSiteData(raw) {
             const base = structuredClone(DEFAULT_SITE_DATA);
             if (!raw || typeof raw !== "object") return base;
+            const rawCfg = raw.config || {};
+            const normalizedSlides = Array.isArray(rawCfg.heroSlides)
+                ? rawCfg.heroSlides
+                    .map((s, idx) => typeof s === "string"
+                        ? { id: "slide-" + idx, image: s }
+                        : { id: s?.id || ("slide-" + idx), image: s?.image || "" })
+                    .filter(s => s !== null)
+                : [];
+
             const merged = {
                 ...base,
                 ...raw,
                 config: {
                     ...base.config,
-                    ...(raw.config || {}),
-                    buttons: Array.isArray(raw.config?.buttons) && raw.config.buttons.length === 4
-                        ? raw.config.buttons.map((b, i) => ({ iconImage: "", ...base.config.buttons[i], ...b }))
+                    ...rawCfg,
+                    showHeaderTitle: rawCfg.showHeaderTitle ?? true,
+                    showTermBadge: rawCfg.showTermBadge ?? true,
+                    showHeroTitle: rawCfg.showHeroTitle ?? true,
+                    showHeroSubtitle: rawCfg.showHeroSubtitle ?? true,
+                    showMarquee: rawCfg.showMarquee ?? true,
+                    showSectionTitles: rawCfg.showSectionTitles ?? true,
+                    showSubpageTitles: rawCfg.showSubpageTitles ?? true,
+                    heroSlides: normalizedSlides,
+                    heroSlideInterval: Math.max(2, Number(rawCfg.heroSlideInterval) || 5),
+                    heroOverlayOpacity: rawCfg.heroOverlayOpacity === undefined ? 45 : Math.min(85, Math.max(0, Number(rawCfg.heroOverlayOpacity) || 0)),
+                    buttons: Array.isArray(rawCfg.buttons) && rawCfg.buttons.length === 4
+                        ? rawCfg.buttons.map((b, i) => ({ iconImage: "", ...base.config.buttons[i], ...b }))
                         : base.config.buttons
                 },
                 announcements: Array.isArray(raw.announcements) ? raw.announcements : base.announcements,
@@ -786,19 +945,23 @@
 
         function updateStorageMeter() {
             const bytes = new Blob([JSON.stringify(siteData)]).size;
-            const kb = Math.round(bytes / 1024);
+            const kb = Math.max(1, Math.round(bytes / 1024));
             const pct = Math.min(100, Math.max(2, Math.round((kb / 950) * 100)));
             const textEl = document.getElementById("sidebar-size-text");
             const barEl = document.getElementById("sidebar-size-bar");
+            const countEl = document.getElementById("sidebar-media-count");
+            const mediaIds = collectAllCloudMediaIds(siteData);
             if (textEl) textEl.textContent = `${kb} KB / 950 KB`;
             if (barEl) {
                 barEl.style.width = `${pct}%`;
                 barEl.className = `h-full rounded-full transition-all ${pct > 85 ? "bg-red-500" : pct > 65 ? "bg-amber-500" : "bg-emerald-500"}`;
             }
+            if (countEl) {
+                countEl.textContent = `${mediaIds.size} 張（免費 1 GB）`;
+            }
         }
 
-        // 圖片自動壓縮（會徽與小圖標保留透明 PNG；活動與商店照片轉 JPEG）
-        function compressImageFile(file, maxSide = 800, preserveAlpha = false) {
+        function compressImageFile(file, maxSide = 850, preserveAlpha = false) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error("讀取檔案失敗"));
@@ -827,10 +990,9 @@
                         ctx.drawImage(img, 0, 0, width, height);
                         let dataUrl = preserveAlpha
                             ? canvas.toDataURL("image/png")
-                            : canvas.toDataURL("image/jpeg", 0.72);
-                        const maxBytes = maxSide <= 180 ? 55000 : 140000;
-                        if (preserveAlpha && dataUrl.length > maxBytes) {
-                            dataUrl = canvas.toDataURL("image/webp", 0.8);
+                            : canvas.toDataURL("image/jpeg", 0.8);
+                        if (preserveAlpha && dataUrl.length > 220000) {
+                            dataUrl = canvas.toDataURL("image/webp", 0.85);
                         }
                         resolve(dataUrl);
                     };
@@ -845,12 +1007,15 @@
         // =================================================================
         function applyBrandAndChrome() {
             const cfg = siteData.config;
-            const logoUrl = safeUrl(cfg.siteLogo);
+            const logoUrl = resolveImg(cfg.siteLogo);
             const fallbackIcon = escapeHtml(cfg.siteIcon || "sun");
 
             document.title = `${cfg.siteTitle || "屏東高工學生會"} | ${cfg.termBadge || "國立屏東高級工業職業學校學生會"}`;
             const headerTitle = document.getElementById("header-site-title");
-            if (headerTitle) headerTitle.textContent = cfg.siteTitle || "屏東高工學生會";
+            if (headerTitle) {
+                headerTitle.textContent = cfg.siteTitle || "屏東高工學生會";
+                headerTitle.classList.toggle("hidden", cfg.showHeaderTitle === false);
+            }
             const footerTitle = document.getElementById("footer-site-title");
             if (footerTitle) footerTitle.textContent = cfg.termBadge || "國立屏東高級工業職業學校學生會";
             const footerContact = document.getElementById("footer-contact-text");
@@ -878,7 +1043,7 @@
                     adminLogo.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="會徽" class="w-full h-full object-contain">`;
                 }
                 const fav = document.getElementById("dynamic-favicon");
-                if (fav) fav.href = logoUrl;
+                if (fav && logoUrl !== LOADING_PLACEHOLDER_SVG) fav.href = logoUrl;
             } else {
                 if (headerLogo) {
                     headerLogo.className = "w-10 h-10 rounded-xl bg-gradient-to-br from-ptivs-gold to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0";
@@ -897,7 +1062,6 @@
                 }
             }
 
-            // 同步導覽列名稱與手機版選單小圖標（優先使用上傳的小圖標圖片）
             (cfg.buttons || []).forEach((btn, idx) => {
                 const navEl = document.getElementById(`nav-label-${idx}`);
                 const mnavEl = document.getElementById(`mnav-label-${idx}`);
@@ -905,7 +1069,7 @@
                 if (navEl) navEl.textContent = btn.title;
                 if (mnavEl) mnavEl.textContent = btn.title;
                 if (mIconEl) {
-                    const customImg = safeUrl(btn.iconImage);
+                    const customImg = resolveImg(btn.iconImage);
                     mIconEl.innerHTML = customImg
                         ? `<img src="${escapeHtml(customImg)}" alt="" class="w-4 h-4 object-contain rounded-sm bg-white/90 p-0.5">`
                         : `<i data-lucide="${escapeHtml(btn.icon || "circle")}" class="w-4 h-4"></i>`;
@@ -970,7 +1134,66 @@
         };
 
         // =================================================================
-        // 前台頁面渲染
+        // 主視覺幻燈片控制
+        // =================================================================
+        function stopHeroSlideshow() {
+            if (heroSlideTimer) {
+                clearInterval(heroSlideTimer);
+                heroSlideTimer = null;
+            }
+        }
+
+        function getValidHeroSlideUrls() {
+            return (siteData.config.heroSlides || [])
+                .map(s => resolveImg(s?.image))
+                .filter(Boolean);
+        }
+
+        function updateHeroSlideDOM() {
+            const slides = document.querySelectorAll(".hero-bg-slide");
+            const dots = document.querySelectorAll(".hero-slide-dot");
+            if (!slides.length) return;
+            if (currentHeroSlideIndex >= slides.length) currentHeroSlideIndex = 0;
+            slides.forEach((el, idx) => {
+                el.style.opacity = idx === currentHeroSlideIndex ? "1" : "0";
+            });
+            dots.forEach((dot, idx) => {
+                dot.className = idx === currentHeroSlideIndex
+                    ? "hero-slide-dot w-6 h-2 rounded-full bg-ptivs-gold transition-all"
+                    : "hero-slide-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all";
+            });
+        }
+
+        function startHeroSlideshow() {
+            stopHeroSlideshow();
+            if (currentFrontendPage !== "home") return;
+            const validUrls = getValidHeroSlideUrls();
+            if (validUrls.length <= 1) return;
+            const intervalMs = Math.max(2, Number(siteData.config.heroSlideInterval) || 5) * 1000;
+            heroSlideTimer = setInterval(() => {
+                currentHeroSlideIndex = (currentHeroSlideIndex + 1) % validUrls.length;
+                updateHeroSlideDOM();
+            }, intervalMs);
+        }
+
+        window.heroSlideStep = function(delta) {
+            const validUrls = getValidHeroSlideUrls();
+            if (validUrls.length <= 1) return;
+            currentHeroSlideIndex = (currentHeroSlideIndex + delta + validUrls.length) % validUrls.length;
+            updateHeroSlideDOM();
+            startHeroSlideshow();
+        };
+
+        window.heroSlideGoTo = function(idx) {
+            const validUrls = getValidHeroSlideUrls();
+            if (validUrls.length <= 1) return;
+            currentHeroSlideIndex = Math.max(0, Math.min(idx, validUrls.length - 1));
+            updateHeroSlideDOM();
+            startHeroSlideshow();
+        };
+
+        // =================================================================
+        // 前台頁面導覽與返回前頁功能
         // =================================================================
         function updateNavHighlight() {
             document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -981,12 +1204,47 @@
             });
         }
 
-        window.navigateFrontend = function(page) {
+        window.navigateFrontend = function(page, subTab = null, options = {}) {
+            const isBack = Boolean(options.isBack);
+            if (!isBack && (page !== currentFrontendPage || (subTab && subTab !== currentLatestTab))) {
+                frontendHistory.push({
+                    page: currentFrontendPage,
+                    latestTab: currentLatestTab
+                });
+                if (frontendHistory.length > 30) frontendHistory.shift();
+                if (window.location.hash !== "#admin") {
+                    history.pushState({ page, latestTab: subTab || currentLatestTab }, "", window.location.pathname + window.location.search);
+                }
+            }
+            if (subTab) currentLatestTab = subTab;
             currentFrontendPage = page;
             updateNavHighlight();
             renderFrontend();
             window.scrollTo({ top: 0, behavior: "smooth" });
         };
+
+        window.goBackFrontend = function() {
+            if (frontendHistory.length > 0) {
+                const prev = frontendHistory.pop();
+                currentLatestTab = prev.latestTab || "announcements";
+                window.navigateFrontend(prev.page || "home", null, { isBack: true });
+            } else {
+                window.navigateFrontend("home", null, { isBack: true });
+            }
+        };
+
+        window.addEventListener("popstate", (e) => {
+            if (window.location.hash === "#admin") return;
+            const adminVisible = !document.getElementById("admin-view").classList.contains("hidden");
+            if (adminVisible) return;
+            if (e.state && e.state.page) {
+                if (frontendHistory.length > 0) frontendHistory.pop();
+                currentLatestTab = e.state.latestTab || currentLatestTab;
+                window.navigateFrontend(e.state.page, null, { isBack: true });
+            } else if (currentFrontendPage !== "home") {
+                window.goBackFrontend();
+            }
+        });
 
         window.toggleMobileNav = function(forceState) {
             const el = document.getElementById("mobile-nav");
@@ -1009,7 +1267,7 @@
             document.getElementById("detail-content").textContent = item.content || item.summary || "";
 
             const imgEl = document.getElementById("detail-image");
-            const imgSrc = safeUrl(item.image);
+            const imgSrc = resolveImg(item.image);
             if (imgSrc) {
                 imgEl.src = imgSrc;
                 imgEl.alt = item.title || "";
@@ -1032,7 +1290,7 @@
             }
 
             const linkWrap = document.getElementById("detail-link-wrap");
-            const href = safeUrl(item.linkUrl);
+            const href = safeLinkUrl(item.linkUrl);
             if (href) {
                 document.getElementById("detail-link").href = href;
                 document.getElementById("detail-link-text").textContent = item.linkText || "前往相關連結";
@@ -1053,7 +1311,24 @@
             modal.classList.remove("flex");
         };
 
+        function buildSubpageBackBarHtml() {
+            return `
+                <div class="flex items-center justify-between gap-3 mb-5">
+                    <button onclick="goBackFrontend()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ptivs-navy text-sm font-bold shadow-sm transition group">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-ptivs-gold group-hover:-translate-x-0.5 transition-transform"></i>
+                        <span>返回上一頁</span>
+                    </button>
+                    <button onclick="navigateFrontend('home')"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-ptivs-navy hover:bg-white border border-transparent hover:border-slate-200 transition">
+                        <i data-lucide="home" class="w-3.5 h-3.5"></i> 回到首頁
+                    </button>
+                </div>
+            `;
+        }
+
         function renderFrontend() {
+            stopHeroSlideshow();
             const main = document.getElementById("frontend-main");
             if (!main) return;
             if (currentFrontendPage === "home") main.innerHTML = buildHomeHtml();
@@ -1062,37 +1337,86 @@
             else if (currentFrontendPage === "mailbox") main.innerHTML = buildMailboxHtml();
             else if (currentFrontendPage === "custom") main.innerHTML = buildCustomHtml();
             refreshIcons();
+            if (currentFrontendPage === "home") {
+                updateHeroSlideDOM();
+                startHeroSlideshow();
+            }
         }
 
         function buildHomeHtml() {
             const cfg = siteData.config;
             const sortedAnn = [...siteData.announcements].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-            return `
-                <section class="bg-gradient-to-br from-ptivs-navy via-[#173B66] to-slate-900 text-white relative overflow-hidden">
-                    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 26px 26px;"></div>
-                    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold mb-4">
-                            <i data-lucide="${escapeHtml(cfg.siteIcon || "sun")}" class="w-3.5 h-3.5"></i>
-                            <span>${escapeHtml(cfg.termBadge)}</span>
-                        </div>
-                        <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">${escapeHtml(cfg.heroTitle)}</h1>
-                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">${escapeHtml(cfg.heroSubtitle)}</p>
+            const slideUrls = getValidHeroSlideUrls();
+            const hasSlides = slideUrls.length > 0;
+            const isMultiSlide = slideUrls.length > 1;
+            const overlayOpacity = Math.min(85, Math.max(0, Number(cfg.heroOverlayOpacity ?? 45))) / 100;
 
-                        ${cfg.marqueeText ? `
-                        <div class="mt-8 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3">
-                            <span class="px-2.5 py-0.5 rounded-lg bg-ptivs-gold text-white text-xs font-bold shrink-0">快訊</span>
-                            <div class="marquee-wrap flex-1 text-sm text-amber-100">
-                                <span class="marquee-track">${escapeHtml(cfg.marqueeText)}</span>
-                            </div>
-                        </div>` : ""}
+            const showBadge = cfg.showTermBadge !== false && Boolean(cfg.termBadge);
+            const showTitle = cfg.showHeroTitle !== false && Boolean(cfg.heroTitle);
+            const showSubtitle = cfg.showHeroSubtitle !== false && Boolean(cfg.heroSubtitle);
+            const showMarquee = cfg.showMarquee !== false && Boolean(cfg.marqueeText);
+            const hasHeroContent = showBadge || showTitle || showSubtitle || showMarquee;
+            const showSectionTitles = cfg.showSectionTitles !== false;
+
+            if (currentHeroSlideIndex >= slideUrls.length) currentHeroSlideIndex = 0;
+
+            return `
+                <section class="bg-gradient-to-br from-ptivs-navy via-[#173B66] to-slate-900 text-white relative overflow-hidden ${hasHeroContent ? "min-h-[260px] sm:min-h-[320px]" : "min-h-[240px] sm:min-h-[380px]"} flex items-center">
+                    ${hasSlides ? `
+                        <div class="absolute inset-0 z-0">
+                            ${slideUrls.map((url, idx) => `
+                                <img src="${escapeHtml(url)}" alt="主視覺背景 ${idx + 1}"
+                                    class="hero-bg-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out"
+                                    style="opacity: ${idx === currentHeroSlideIndex ? 1 : 0};">
+                            `).join("")}
+                            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(135deg, rgba(15,41,74,${overlayOpacity}) 0%, rgba(15,23,42,${Math.min(0.9, overlayOpacity + 0.12)}) 100%);"></div>
+                        </div>
+                    ` : `
+                        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 26px 26px;"></div>
+                    `}
+
+                    ${isMultiSlide ? `
+                        <button type="button" onclick="heroSlideStep(-1)" aria-label="上一張背景"
+                            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/45 hover:bg-slate-900/75 text-white flex items-center justify-center backdrop-blur-sm border border-white/15 transition">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" onclick="heroSlideStep(1)" aria-label="下一張背景"
+                            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/45 hover:bg-slate-900/75 text-white flex items-center justify-center backdrop-blur-sm border border-white/15 transition">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                        <div class="absolute bottom-9 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-slate-900/35 px-3 py-1.5 rounded-full backdrop-blur-sm">
+                            ${slideUrls.map((_, idx) => `
+                                <button type="button" onclick="heroSlideGoTo(${idx})" aria-label="切換至第 ${idx + 1} 張背景"
+                                    class="hero-slide-dot ${idx === currentHeroSlideIndex ? "w-6 h-2 rounded-full bg-ptivs-gold" : "w-2 h-2 rounded-full bg-white/50 hover:bg-white/80"} transition-all"></button>
+                            `).join("")}
+                        </div>
+                    ` : ""}
+
+                    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 ${isMultiSlide ? "py-12 sm:py-16 pb-16 sm:pb-20" : "py-12 sm:py-16"} relative z-10">
+                        ${showBadge ? `
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-amber-300 text-xs font-bold mb-4">
+                                <i data-lucide="${escapeHtml(cfg.siteIcon || "sun")}" class="w-3.5 h-3.5"></i>
+                                <span>${escapeHtml(cfg.termBadge)}</span>
+                            </div>` : ""}
+                        ${showTitle ? `
+                            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4 drop-shadow">${escapeHtml(cfg.heroTitle)}</h1>` : ""}
+                        ${showSubtitle ? `
+                            <p class="text-slate-100/95 text-sm sm:text-base max-w-2xl leading-relaxed drop-shadow-sm">${escapeHtml(cfg.heroSubtitle)}</p>` : ""}
+
+                        ${showMarquee ? `
+                            <div class="mt-8 bg-slate-900/45 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-2.5 flex items-center gap-3">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-ptivs-gold text-white text-xs font-bold shrink-0">快訊</span>
+                                <div class="marquee-wrap flex-1 text-sm text-amber-100">
+                                    <span class="marquee-track">${escapeHtml(cfg.marqueeText)}</span>
+                                </div>
+                            </div>` : ""}
                     </div>
                 </section>
 
-                <!-- 四大核心按鈕 -->
                 <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 fade-in">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         ${(cfg.buttons || []).map(btn => {
-                            const customImg = safeUrl(btn.iconImage);
+                            const customImg = resolveImg(btn.iconImage);
                             return `
                             <button onclick="navigateFrontend('${escapeHtml(btn.id)}')"
                                 class="group text-left bg-white rounded-2xl p-5 shadow-md hover:shadow-xl border border-slate-100 transition-all hover:-translate-y-1 flex flex-col justify-between">
@@ -1115,15 +1439,15 @@
                     </div>
                 </section>
 
-                <!-- 最新公告與焦點活動 -->
                 <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 grid grid-cols-1 lg:grid-cols-5 gap-8 fade-in">
                     <div class="lg:col-span-3 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-xl font-bold text-ptivs-navy flex items-center gap-2">
-                                <i data-lucide="newspaper" class="w-5 h-5 text-ptivs-gold"></i> 最新公告消息
-                            </h2>
-                            <button onclick="navigateFrontend('latest')" class="text-xs font-bold text-ptivs-blue hover:underline">查看全部 →</button>
-                        </div>
+                        ${showSectionTitles ? `
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-xl font-bold text-ptivs-navy flex items-center gap-2">
+                                    <i data-lucide="newspaper" class="w-5 h-5 text-ptivs-gold"></i> 最新公告消息
+                                </h2>
+                                <button onclick="navigateFrontend('latest', 'announcements')" class="text-xs font-bold text-ptivs-blue hover:underline">查看全部 →</button>
+                            </div>` : ""}
                         <div class="space-y-3">
                             ${sortedAnn.slice(0, 4).map(a => `
                                 <article onclick="openDetailModal('announcement', '${escapeHtml(a.id)}')"
@@ -1141,24 +1465,27 @@
                     </div>
 
                     <div class="lg:col-span-2 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-xl font-bold text-ptivs-navy flex items-center gap-2">
-                                <i data-lucide="sparkles" class="w-5 h-5 text-ptivs-gold"></i> 焦點活動預告
-                            </h2>
-                            <button onclick="currentLatestTab='activities'; navigateFrontend('latest')" class="text-xs font-bold text-ptivs-blue hover:underline">更多活動 →</button>
-                        </div>
+                        ${showSectionTitles ? `
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-xl font-bold text-ptivs-navy flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-ptivs-gold"></i> 焦點活動預告
+                                </h2>
+                                <button onclick="navigateFrontend('latest', 'activities')" class="text-xs font-bold text-ptivs-blue hover:underline">更多活動 →</button>
+                            </div>` : ""}
                         <div class="space-y-4">
-                            ${siteData.activities.slice(0, 2).map(act => `
+                            ${siteData.activities.slice(0, 2).map(act => {
+                                const actImg = resolveImg(act.image);
+                                return `
                                 <article onclick="openDetailModal('activity', '${escapeHtml(act.id)}')"
                                     class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 transition">
-                                    ${safeUrl(act.image) ? `<img src="${escapeHtml(safeUrl(act.image))}" alt="${escapeHtml(act.title)}" class="w-full h-40 object-cover bg-slate-100">` : ""}
+                                    ${actImg ? `<img src="${escapeHtml(actImg)}" alt="${escapeHtml(act.title)}" class="w-full h-40 object-cover bg-slate-100">` : ""}
                                     <div class="p-4">
                                         <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">${escapeHtml(act.category || "活動")}</span>
                                         <h3 class="font-bold text-slate-800 mt-2 mb-1">${escapeHtml(act.title)}</h3>
                                         <p class="text-xs text-slate-500 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ptivs-gold"></i> ${escapeHtml(act.date)}</p>
                                     </div>
-                                </article>
-                            `).join("") || `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm">目前尚無活動資訊</div>`}
+                                </article>`;
+                            }).join("") || `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm">目前尚無活動資訊</div>`}
                         </div>
                     </div>
                 </section>
@@ -1171,7 +1498,7 @@
         };
 
         function buildPageTitleIconHtml(btnInfo, fallbackIcon) {
-            const customImg = safeUrl(btnInfo?.iconImage);
+            const customImg = resolveImg(btnInfo?.iconImage);
             if (customImg) {
                 return `<img src="${escapeHtml(customImg)}" alt="" class="w-8 h-8 object-contain rounded-lg bg-white border border-slate-200 p-0.5 shrink-0">`;
             }
@@ -1180,6 +1507,7 @@
 
         function buildLatestHtml() {
             const btnInfo = siteData.config.buttons?.[0] || { title: "學生會最新資料", subtitle: "" };
+            const showSubpageTitles = siteData.config.showSubpageTitles !== false;
             const statusColor = (status) => {
                 if (status === "已完成") return "bg-emerald-100 text-emerald-800";
                 if (status === "執行中") return "bg-blue-100 text-blue-800";
@@ -1206,10 +1534,12 @@
                 </div>`;
             } else if (currentLatestTab === "activities") {
                 tabContent = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    ${siteData.activities.map(act => `
+                    ${siteData.activities.map(act => {
+                        const actImg = resolveImg(act.image);
+                        return `
                         <article onclick="openDetailModal('activity', '${escapeHtml(act.id)}')"
                             class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-slate-100 transition flex flex-col">
-                            ${safeUrl(act.image) ? `<img src="${escapeHtml(safeUrl(act.image))}" alt="${escapeHtml(act.title)}" class="w-full h-44 object-cover bg-slate-100">` : ""}
+                            ${actImg ? `<img src="${escapeHtml(actImg)}" alt="${escapeHtml(act.title)}" class="w-full h-44 object-cover bg-slate-100">` : ""}
                             <div class="p-5 flex-1 flex flex-col">
                                 <span class="self-start px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-2">${escapeHtml(act.category || "活動")}</span>
                                 <h3 class="font-bold text-ptivs-navy text-base mb-2">${escapeHtml(act.title)}</h3>
@@ -1219,8 +1549,8 @@
                                 </p>
                                 <p class="text-sm text-slate-600 line-clamp-3 mt-auto">${escapeHtml(act.summary)}</p>
                             </div>
-                        </article>
-                    `).join("") || `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-400">尚無活動資訊</div>`}
+                        </article>`;
+                    }).join("") || `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-400">尚無活動資訊</div>`}
                 </div>`;
             } else {
                 tabContent = `<div class="space-y-4">
@@ -1250,13 +1580,15 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <div class="mb-6">
-                        <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            ${buildPageTitleIconHtml(btnInfo, "megaphone")}
-                            ${escapeHtml(btnInfo.title)}
-                        </h1>
-                        <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
-                    </div>
+                    ${buildSubpageBackBarHtml()}
+                    ${showSubpageTitles ? `
+                        <div class="mb-6">
+                            <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
+                                ${buildPageTitleIconHtml(btnInfo, "megaphone")}
+                                ${escapeHtml(btnInfo.title)}
+                            </h1>
+                            <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
+                        </div>` : ""}
                     <div class="flex flex-wrap gap-2 mb-6">
                         <button onclick="setLatestSubTab('announcements')" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${currentLatestTab === "announcements" ? "bg-ptivs-navy text-white shadow" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}">最新公告 (${siteData.announcements.length})</button>
                         <button onclick="setLatestSubTab('activities')" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${currentLatestTab === "activities" ? "bg-ptivs-navy text-white shadow" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"}">活動資訊 (${siteData.activities.length})</button>
@@ -1279,6 +1611,7 @@
 
         function buildShopsHtml() {
             const btnInfo = siteData.config.buttons?.[1] || { title: "本校特約商店", subtitle: "" };
+            const showSubpageTitles = siteData.config.showSubpageTitles !== false;
             const categories = ["全部", ...new Set(siteData.shops.map(s => s.category).filter(Boolean))];
             const q = currentShopSearch.trim().toLowerCase();
             const filtered = siteData.shops.filter(s => {
@@ -1289,13 +1622,15 @@
 
             return `
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <div class="mb-6">
-                        <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            ${buildPageTitleIconHtml(btnInfo, "store")}
-                            ${escapeHtml(btnInfo.title)}
-                        </h1>
-                        <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
-                    </div>
+                    ${buildSubpageBackBarHtml()}
+                    ${showSubpageTitles ? `
+                        <div class="mb-6">
+                            <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
+                                ${buildPageTitleIconHtml(btnInfo, "store")}
+                                ${escapeHtml(btnInfo.title)}
+                            </h1>
+                            <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
+                        </div>` : ""}
 
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
                         <div class="flex flex-wrap gap-2">
@@ -1311,9 +1646,11 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        ${filtered.map(s => `
+                        ${filtered.map(s => {
+                            const shopImg = resolveImg(s.image);
+                            return `
                             <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 transition flex flex-col">
-                                ${safeUrl(s.image) ? `<img src="${escapeHtml(safeUrl(s.image))}" alt="${escapeHtml(s.name)}" class="w-full h-44 object-cover bg-slate-100">` : ""}
+                                ${shopImg ? `<img src="${escapeHtml(shopImg)}" alt="${escapeHtml(s.name)}" class="w-full h-44 object-cover bg-slate-100">` : ""}
                                 <div class="p-5 flex-1 flex flex-col">
                                     <div class="flex items-center justify-between gap-2 mb-2">
                                         <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">${escapeHtml(s.category || "特約店家")}</span>
@@ -1327,15 +1664,15 @@
                                         ${s.hours ? `<p class="flex items-start gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-ptivs-gold mt-0.5 shrink-0"></i><span>${escapeHtml(s.hours)}</span></p>` : ""}
                                         ${s.note ? `<p class="text-slate-500 pt-1">${escapeHtml(s.note)}</p>` : ""}
                                     </div>
-                                    ${safeUrl(s.mapUrl) ? `
-                                        <a href="${escapeHtml(safeUrl(s.mapUrl))}" target="_blank" rel="noopener noreferrer"
+                                    ${safeLinkUrl(s.mapUrl) ? `
+                                        <a href="${escapeHtml(safeLinkUrl(s.mapUrl))}" target="_blank" rel="noopener noreferrer"
                                             class="mt-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold transition">
                                             <i data-lucide="navigation" class="w-3.5 h-3.5"></i> 開啟 Google 地圖導航
                                         </a>
                                     ` : ""}
                                 </div>
-                            </div>
-                        `).join("") || `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-400">找不到符合條件的特約商店</div>`}
+                            </div>`;
+                        }).join("") || `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-400">找不到符合條件的特約商店</div>`}
                     </div>
                 </div>
             `;
@@ -1343,19 +1680,22 @@
 
         function buildMailboxHtml() {
             const btnInfo = siteData.config.buttons?.[2] || { title: "學生意見信箱", subtitle: "" };
+            const showSubpageTitles = siteData.config.showSubpageTitles !== false;
             return `
                 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <div class="mb-6">
-                        <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
-                            ${buildPageTitleIconHtml(btnInfo, "mail-open")}
-                            ${escapeHtml(btnInfo.title)}
-                        </h1>
-                        <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
-                    </div>
+                    ${buildSubpageBackBarHtml()}
+                    ${showSubpageTitles ? `
+                        <div class="mb-6">
+                            <h1 class="text-2xl sm:text-3xl font-black text-ptivs-navy flex items-center gap-2.5">
+                                ${buildPageTitleIconHtml(btnInfo, "mail-open")}
+                                ${escapeHtml(btnInfo.title)}
+                            </h1>
+                            <p class="text-sm text-slate-500 mt-1">${escapeHtml(btnInfo.subtitle)}</p>
+                        </div>` : ""}
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         ${siteData.mailbox.map(m => {
-                            const formHref = safeUrl(m.formUrl);
-                            const customImg = safeUrl(m.iconImage);
+                            const formHref = safeLinkUrl(m.formUrl);
+                            const customImg = resolveImg(m.iconImage);
                             return `
                             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
                                 ${customImg
@@ -1384,22 +1724,25 @@
         function buildCustomHtml() {
             const sec = siteData.customSection || DEFAULT_SITE_DATA.customSection;
             const btnInfo = siteData.config.buttons?.[3] || { icon: "compass" };
+            const showSubpageTitles = siteData.config.showSubpageTitles !== false;
             const cards = Array.isArray(sec.cards) ? sec.cards : [];
             return `
                 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
-                    <div class="bg-gradient-to-br from-ptivs-navy to-slate-800 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-lg">
-                        <h1 class="text-2xl sm:text-3xl font-black flex items-center gap-3 mb-2">
-                            ${buildPageTitleIconHtml(btnInfo, "compass")}
-                            ${escapeHtml(sec.title || "學生會資訊站")}
-                        </h1>
-                        <p class="text-amber-300 text-sm font-medium mb-3">${escapeHtml(sec.subtitle || "")}</p>
-                        <p class="text-slate-300 text-sm leading-relaxed whitespace-pre-line">${escapeHtml(sec.intro || "")}</p>
-                    </div>
+                    ${buildSubpageBackBarHtml()}
+                    ${showSubpageTitles ? `
+                        <div class="bg-gradient-to-br from-ptivs-navy to-slate-800 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-lg">
+                            <h1 class="text-2xl sm:text-3xl font-black flex items-center gap-3 mb-2">
+                                ${buildPageTitleIconHtml(btnInfo, "compass")}
+                                ${escapeHtml(sec.title || "學生會資訊站")}
+                            </h1>
+                            <p class="text-amber-300 text-sm font-medium mb-3">${escapeHtml(sec.subtitle || "")}</p>
+                            <p class="text-slate-300 text-sm leading-relaxed whitespace-pre-line">${escapeHtml(sec.intro || "")}</p>
+                        </div>` : ""}
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         ${cards.map(c => {
-                            const href = safeUrl(c.linkUrl);
-                            const customImg = safeUrl(c.iconImage);
+                            const href = safeLinkUrl(c.linkUrl);
+                            const customImg = resolveImg(c.iconImage);
                             return `
                             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
                                 ${customImg
@@ -1442,6 +1785,7 @@
         }
 
         window.openAdminLogin = function() {
+            stopHeroSlideshow();
             if (isAdminLoggedIn) {
                 enterAdminView();
             } else {
@@ -1453,6 +1797,7 @@
         };
 
         function enterAdminView() {
+            stopHeroSlideshow();
             showOnlyView("admin-view");
             window.switchAdminTab(currentAdminTab);
             updateStorageMeter();
@@ -1500,26 +1845,58 @@
             });
         };
 
+        // =================================================================
+        // 儲存並同步至 Firebase（獨立分檔媒體庫）
+        // =================================================================
         window.saveToFirebaseCloud = async function() {
+            migrateInlineImagesToSplitDocs(siteData);
+
             const bytes = new Blob([JSON.stringify(siteData)]).size;
-            if (bytes > 980 * 1024) {
-                showToast("資料容量超過 980 KB 上限，請先移除或更換較小的圖片", "error");
+            if (bytes > 950 * 1024) {
+                showToast("主設定檔文字過多（超過 950 KB），請精簡文字內容", "error");
                 return;
             }
+
             const statusEl = document.getElementById("admin-sync-status");
             if (statusEl) {
                 statusEl.className = "text-xs text-sky-300 flex items-center gap-1.5 mt-0.5";
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> 正在同步至 Firebase 雲端...`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> 正在同步圖片與資料至 Firebase 雲端...`;
             }
+
             try {
+                const uploadEntries = Array.from(pendingMediaUploads.entries());
+                if (uploadEntries.length > 0) {
+                    await Promise.all(uploadEntries.map(([mediaId, dataUrl]) =>
+                        setDoc(doc(db, SITE_COLLECTION, mediaId), {
+                            dataUrl,
+                            updatedAt: Date.now()
+                        })
+                    ));
+                    pendingMediaUploads.clear();
+                }
+
                 await setDoc(mainDocRef, siteData);
+
+                const stillUsedIds = collectAllCloudMediaIds(siteData);
+                const deleteIds = Array.from(pendingMediaDeletes).filter(id => !stillUsedIds.has(id));
+                if (deleteIds.length > 0) {
+                    await Promise.all(deleteIds.map(id =>
+                        deleteDoc(doc(db, SITE_COLLECTION, id)).catch(() => {})
+                    ));
+                    deleteIds.forEach(id => {
+                        pendingMediaDeletes.delete(id);
+                        mediaCache.delete(id);
+                    });
+                }
+
                 isAdminDirty = false;
                 applyBrandAndChrome();
+                updateStorageMeter();
                 if (statusEl) {
                     statusEl.className = "text-xs text-emerald-300 flex items-center gap-1.5 mt-0.5";
                     statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Firebase 雲端已同步 (${new Date().toLocaleTimeString("zh-TW")})`;
                 }
-                showToast("儲存成功！所有變更已即時同步至公開網站");
+                showToast("儲存成功！所有圖片與設定已即時同步至公開網站");
             } catch (err) {
                 console.error(err);
                 showToast("儲存失敗，請檢查網路連線或 Firebase 安全規則", "error");
@@ -1527,24 +1904,28 @@
         };
 
         // =================================================================
-        // 共用小圖標上傳與移除函式（支援四大按鈕、意見信箱、資訊站卡片）
+        // 共用小圖標上傳與移除函式
         // =================================================================
         window.handleIconImageUpload = async function(targetType, idx, input) {
             const file = input.files?.[0];
             if (!file) return;
             try {
                 const dataUrl = await compressImageFile(file, 160, true);
+                const refStr = createCloudImgRef(dataUrl);
                 if (targetType === "button") {
-                    siteData.config.buttons[idx].iconImage = dataUrl;
+                    trackReplacedMediaRef(siteData.config.buttons[idx].iconImage);
+                    siteData.config.buttons[idx].iconImage = refStr;
                     applyBrandAndChrome();
                 } else if (targetType === "mailbox") {
-                    siteData.mailbox[idx].iconImage = dataUrl;
+                    trackReplacedMediaRef(siteData.mailbox[idx].iconImage);
+                    siteData.mailbox[idx].iconImage = refStr;
                 } else if (targetType === "card") {
-                    siteData.customSection.cards[idx].iconImage = dataUrl;
+                    trackReplacedMediaRef(siteData.customSection.cards[idx].iconImage);
+                    siteData.customSection.cards[idx].iconImage = refStr;
                 }
                 markAdminDirty();
                 renderAdminMain();
-                showToast("小圖標圖片已載入，請點擊右上角「儲存並同步至雲端」");
+                showToast("小圖標已載入，請點擊右上角「儲存並同步至雲端」");
             } catch (err) {
                 showToast(err.message || "小圖標圖片處理失敗", "error");
             }
@@ -1552,11 +1933,14 @@
 
         window.clearIconImage = function(targetType, idx) {
             if (targetType === "button") {
+                trackReplacedMediaRef(siteData.config.buttons[idx].iconImage);
                 siteData.config.buttons[idx].iconImage = "";
                 applyBrandAndChrome();
             } else if (targetType === "mailbox") {
+                trackReplacedMediaRef(siteData.mailbox[idx].iconImage);
                 siteData.mailbox[idx].iconImage = "";
             } else if (targetType === "card") {
+                trackReplacedMediaRef(siteData.customSection.cards[idx].iconImage);
                 siteData.customSection.cards[idx].iconImage = "";
             }
             markAdminDirty();
@@ -1592,13 +1976,16 @@
             refreshIcons();
         }
 
-        // --- 1. 首頁、會徽與按鈕設定 ---
+        // --- 1. 首頁、會徽、主視覺背景幻燈片與按鈕設定 ---
         function buildAdminHomeHtml() {
             const cfg = siteData.config;
-            const logoUrl = safeUrl(cfg.siteLogo);
+            const logoUrl = resolveImg(cfg.siteLogo);
+            const isCloudLogo = isCloudImgRef(cfg.siteLogo);
+            const slides = Array.isArray(cfg.heroSlides) ? cfg.heroSlides : [];
+
             return `
                 <div class="space-y-6 fade-in">
-                    <!-- 網站會徽與分頁小圖示設定 -->
+                    <!-- 會徽 Logo 設定 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                         <div class="mb-4">
                             <h2 class="text-lg font-bold text-ptivs-navy flex items-center gap-2">
@@ -1614,7 +2001,7 @@
                                     : `<i data-lucide="${escapeHtml(cfg.siteIcon || "sun")}" class="w-9 h-9"></i>`}
                             </div>
                             <div class="flex-1 space-y-3 w-full">
-                                <div class="flex flex-wrap gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <label class="cursor-pointer px-4 py-2 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
                                         <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳會徽圖片 (PNG/JPG)
                                         <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)">
@@ -1630,44 +2017,168 @@
                                         </button>` : ""}
                                 </div>
                                 <div>
-                                    <input type="text" value="${escapeHtml(cfg.siteLogo || "")}" oninput="updateConfigField('siteLogo', this.value); applyBrandAndChrome()"
-                                        placeholder="或直接貼上外部會徽圖片網址（https://...）"
+                                    <input type="text" value="${isCloudLogo ? "" : escapeHtml(cfg.siteLogo || "")}"
+                                        oninput="updateLogoUrl(this.value)"
+                                        placeholder="${isCloudLogo ? "✓ 已上傳會徽至獨立雲端媒體庫（若改貼外部網址將覆蓋）" : "或直接貼上外部會徽圖片網址（https://...）"}"
                                         class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-ptivs-gold outline-none bg-white">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 基本文字設定 -->
+                    <!-- 主視覺大標題區背景圖片／幻燈片設定 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
-                        <h2 class="text-lg font-bold text-ptivs-navy">首頁文字與跑馬燈設定</h2>
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-ptivs-navy flex items-center gap-2">
+                                    <i data-lucide="images" class="w-5 h-5 text-ptivs-gold"></i> 主視覺大標題區背景圖片／幻燈片設定
+                                </h2>
+                                <p class="text-xs text-slate-500 mt-0.5">不放圖片為預設深藍漸層；放 1 張為固定背景圖；放 2 張以上自動啟用淡入淡出幻燈片輪播（可一次多選上傳）</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="cursor-pointer px-4 py-2 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳背景圖片（可多選）
+                                    <input type="file" accept="image/*" multiple class="hidden" onchange="handleHeroSlidesUpload(this)">
+                                </label>
+                                <button type="button" onclick="addEmptyHeroSlide()"
+                                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1 transition">
+                                    <i data-lucide="link" class="w-3.5 h-3.5"></i> 新增網址欄位
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">多圖自動輪播間隔（秒）</label>
+                                <input type="number" min="2" max="30" value="${Number(cfg.heroSlideInterval) || 5}"
+                                    oninput="updateConfigNumber('heroSlideInterval', Math.max(2, Number(this.value) || 5))"
+                                    class="w-32 px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
+                                <span class="text-xs text-slate-500 ml-2">（2 張以上時生效）</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                                    <span>背景深色遮罩濃度（提升文字對比）</span>
+                                    <span id="overlay-opacity-val" class="text-ptivs-navy">${Number(cfg.heroOverlayOpacity ?? 45)}%</span>
+                                </div>
+                                <input type="range" min="0" max="80" step="5" value="${Number(cfg.heroOverlayOpacity ?? 45)}"
+                                    oninput="updateConfigNumber('heroOverlayOpacity', Number(this.value)); document.getElementById('overlay-opacity-val').textContent = this.value + '%'"
+                                    class="w-full accent-amber-500 cursor-pointer">
+                                <p class="text-[11px] text-slate-400">若已隱藏大標題文字、只想純粹展示照片，可調低至 0%～15%。</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            ${slides.length ? slides.map((s, idx) => {
+                                const previewUrl = resolveImg(s.image);
+                                const isCloud = isCloudImgRef(s.image);
+                                return `
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                                    <div class="w-full sm:w-32 h-20 rounded-lg bg-slate-200 border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center">
+                                        ${previewUrl
+                                            ? `<img src="${escapeHtml(previewUrl)}" alt="背景 ${idx + 1}" class="w-full h-full object-cover">`
+                                            : `<span class="text-[11px] text-slate-400">尚未設定圖片</span>`}
+                                    </div>
+                                    <div class="flex-1 w-full space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-xs font-bold text-ptivs-navy">第 ${idx + 1} 張背景圖</span>
+                                            <div class="flex items-center gap-1.5">
+                                                <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-ptivs-navy text-white text-[11px] font-bold hover:bg-slate-800 transition">
+                                                    更換圖片
+                                                    <input type="file" accept="image/*" class="hidden" onchange="replaceHeroSlideFile(${idx}, this)">
+                                                </label>
+                                                ${idx > 0 ? `<button type="button" onclick="moveHeroSlide(${idx}, -1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-xs hover:bg-slate-100" title="往前移">↑</button>` : ""}
+                                                ${idx < slides.length - 1 ? `<button type="button" onclick="moveHeroSlide(${idx}, 1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-xs hover:bg-slate-100" title="往後移">↓</button>` : ""}
+                                                <button type="button" onclick="deleteHeroSlide(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold">刪除</button>
+                                            </div>
+                                        </div>
+                                        <input type="text" value="${isCloud ? "" : escapeHtml(s.image || "")}"
+                                            oninput="updateHeroSlideUrl(${idx}, this.value)"
+                                            placeholder="${isCloud ? "✓ 已上傳至獨立雲端媒體庫（若改貼外部網址將覆蓋）" : "貼上背景圖片網址（https://...）或點右上方更換圖片"}"
+                                            class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
+                                    </div>
+                                </div>`;
+                            }).join("") : `
+                                <div class="text-center py-6 px-4 rounded-xl border border-dashed border-slate-300 text-xs text-slate-400">
+                                    目前尚未設定背景圖片（前台將顯示預設深藍漸層）。點擊右上方「上傳背景圖片」即可加入單張或多張幻燈片。
+                                </div>
+                            `}
+                        </div>
+                    </div>
+
+                    <!-- 首頁各標題文字與顯示開關 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-ptivs-navy">首頁文字、跑馬燈與各標題顯示設定</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">每個標題右側皆可自由勾選「於前台顯示」或取消勾選隱藏</p>
+                        </div>
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1">網站短標題（頁首顯示）</label>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-xs font-bold text-slate-600">網站短標題（頁首顯示）</label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ptivs-navy cursor-pointer">
+                                        <input type="checkbox" ${cfg.showHeaderTitle !== false ? "checked" : ""} onchange="updateConfigBool('showHeaderTitle', this.checked)" class="accent-amber-500"> 顯示
+                                    </label>
+                                </div>
                                 <input type="text" value="${escapeHtml(cfg.siteTitle)}" oninput="updateConfigField('siteTitle', this.value)"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ptivs-gold">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1">全銜標章（橫幅與頁尾顯示）</label>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-xs font-bold text-slate-600">全銜標章（主視覺上方小標與頁尾）</label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ptivs-navy cursor-pointer">
+                                        <input type="checkbox" ${cfg.showTermBadge !== false ? "checked" : ""} onchange="updateConfigBool('showTermBadge', this.checked)" class="accent-amber-500"> 於主視覺顯示
+                                    </label>
+                                </div>
                                 <input type="text" value="${escapeHtml(cfg.termBadge)}" oninput="updateConfigField('termBadge', this.value)"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ptivs-gold">
                             </div>
                         </div>
+
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">首頁主視覺大標題</label>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-slate-600">首頁主視覺大標題</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ptivs-navy cursor-pointer">
+                                    <input type="checkbox" ${cfg.showHeroTitle !== false ? "checked" : ""} onchange="updateConfigBool('showHeroTitle', this.checked)" class="accent-amber-500"> 顯示
+                                </label>
+                            </div>
                             <input type="text" value="${escapeHtml(cfg.heroTitle)}" oninput="updateConfigField('heroTitle', this.value)"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ptivs-gold">
                         </div>
+
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">首頁副標題簡介</label>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-slate-600">首頁副標題簡介</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ptivs-navy cursor-pointer">
+                                    <input type="checkbox" ${cfg.showHeroSubtitle !== false ? "checked" : ""} onchange="updateConfigBool('showHeroSubtitle', this.checked)" class="accent-amber-500"> 顯示
+                                </label>
+                            </div>
                             <textarea rows="2" oninput="updateConfigField('heroSubtitle', this.value)"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ptivs-gold">${escapeHtml(cfg.heroSubtitle)}</textarea>
                         </div>
+
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">首頁跑馬燈公告文字</label>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-slate-600">首頁跑馬燈公告文字</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ptivs-navy cursor-pointer">
+                                    <input type="checkbox" ${cfg.showMarquee !== false ? "checked" : ""} onchange="updateConfigBool('showMarquee', this.checked)" class="accent-amber-500"> 顯示
+                                </label>
+                            </div>
                             <input type="text" value="${escapeHtml(cfg.marqueeText)}" oninput="updateConfigField('marqueeText', this.value)"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ptivs-gold">
                         </div>
+
+                        <div class="flex flex-wrap gap-5 pt-2 border-t border-slate-100">
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                <input type="checkbox" ${cfg.showSectionTitles !== false ? "checked" : ""} onchange="updateConfigBool('showSectionTitles', this.checked)" class="accent-amber-500">
+                                顯示首頁下方區塊標題（最新公告消息／焦點活動預告）
+                            </label>
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                <input type="checkbox" ${cfg.showSubpageTitles !== false ? "checked" : ""} onchange="updateConfigBool('showSubpageTitles', this.checked)" class="accent-amber-500">
+                                顯示各分頁頂部大標題與說明
+                            </label>
+                        </div>
+
                         <div>
                             <label class="block text-xs font-bold text-slate-600 mb-1">頁尾地址與聯絡資訊</label>
                             <input type="text" value="${escapeHtml(cfg.footerContact)}" oninput="updateConfigField('footerContact', this.value)"
@@ -1675,7 +2186,7 @@
                         </div>
                     </div>
 
-                    <!-- 四大功能按鈕與小圖標設定（支援上傳圖片與內建圖示） -->
+                    <!-- 首頁四大功能按鈕設定 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
                         <div>
                             <h2 class="text-lg font-bold text-ptivs-navy">首頁四大功能按鈕與小圖標設定</h2>
@@ -1683,7 +2194,8 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             ${(cfg.buttons || []).map((b, idx) => {
-                                const btnImg = safeUrl(b.iconImage);
+                                const btnImg = resolveImg(b.iconImage);
+                                const isCloudBtn = isCloudImgRef(b.iconImage);
                                 return `
                                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1724,8 +2236,9 @@
                                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
                                     </div>
                                     <div>
-                                        <input type="text" value="${escapeHtml(b.iconImage || "")}" oninput="updateButtonField(${idx}, 'iconImage', this.value); applyBrandAndChrome()"
-                                            placeholder="或貼上外部小圖標圖片網址（選填）"
+                                        <input type="text" value="${isCloudBtn ? "" : escapeHtml(b.iconImage || "")}"
+                                            oninput="updateButtonIconUrl(${idx}, this.value)"
+                                            placeholder="${isCloudBtn ? "✓ 已上傳至獨立雲端媒體庫（若改貼網址將覆蓋）" : "或貼上外部小圖標圖片網址（選填）"}"
                                             class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px] bg-white outline-none focus:ring-2 focus:ring-ptivs-gold">
                                     </div>
                                 </div>`;
@@ -1741,17 +2254,26 @@
             if (!file) return;
             try {
                 const dataUrl = await compressImageFile(file, 256, true);
-                siteData.config.siteLogo = dataUrl;
+                trackReplacedMediaRef(siteData.config.siteLogo);
+                siteData.config.siteLogo = createCloudImgRef(dataUrl);
                 markAdminDirty();
                 applyBrandAndChrome();
                 renderAdminMain();
-                showToast("會徽圖片已載入，請點擊右上角「儲存並同步至雲端」");
+                showToast("會徽已載入，請點擊右上角「儲存並同步至雲端」");
             } catch (err) {
                 showToast(err.message || "圖片處理失敗", "error");
             }
         };
 
+        window.updateLogoUrl = function(val) {
+            trackReplacedMediaRef(siteData.config.siteLogo);
+            siteData.config.siteLogo = val;
+            markAdminDirty();
+            applyBrandAndChrome();
+        };
+
         window.clearCustomLogo = function() {
+            trackReplacedMediaRef(siteData.config.siteLogo);
             siteData.config.siteLogo = "";
             markAdminDirty();
             applyBrandAndChrome();
@@ -1761,6 +2283,7 @@
 
         window.pickSiteIcon = function() {
             window.openIconPicker((iconName) => {
+                trackReplacedMediaRef(siteData.config.siteLogo);
                 siteData.config.siteIcon = iconName;
                 siteData.config.siteLogo = "";
                 markAdminDirty();
@@ -1770,8 +2293,87 @@
             }, siteData.config.siteIcon);
         };
 
+        // 主視覺背景圖片／幻燈片管理函式
+        window.handleHeroSlidesUpload = async function(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+            if (!Array.isArray(siteData.config.heroSlides)) siteData.config.heroSlides = [];
+            let added = 0;
+            for (const file of files) {
+                try {
+                    const dataUrl = await compressImageFile(file, 1280, false);
+                    siteData.config.heroSlides.push({
+                        id: "slide-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+                        image: createCloudImgRef(dataUrl)
+                    });
+                    added++;
+                } catch (err) {
+                    console.warn("背景圖處理失敗:", err);
+                }
+            }
+            if (added > 0) {
+                markAdminDirty();
+                renderAdminMain();
+                showToast(`已加入 ${added} 張背景圖片，請點擊右上角「儲存並同步至雲端」`);
+            } else {
+                showToast("圖片處理失敗，請確認檔案格式", "error");
+            }
+        };
+
+        window.addEmptyHeroSlide = function() {
+            if (!Array.isArray(siteData.config.heroSlides)) siteData.config.heroSlides = [];
+            siteData.config.heroSlides.push({
+                id: "slide-" + Date.now(),
+                image: ""
+            });
+            markAdminDirty();
+            renderAdminMain();
+        };
+
+        window.updateHeroSlideUrl = function(idx, val) {
+            if (!siteData.config.heroSlides?.[idx]) return;
+            trackReplacedMediaRef(siteData.config.heroSlides[idx].image);
+            siteData.config.heroSlides[idx].image = val;
+            markAdminDirty();
+        };
+
+        window.replaceHeroSlideFile = async function(idx, input) {
+            const file = input.files?.[0];
+            if (!file || !siteData.config.heroSlides?.[idx]) return;
+            try {
+                const dataUrl = await compressImageFile(file, 1280, false);
+                trackReplacedMediaRef(siteData.config.heroSlides[idx].image);
+                siteData.config.heroSlides[idx].image = createCloudImgRef(dataUrl);
+                markAdminDirty();
+                renderAdminMain();
+                showToast("已更換背景圖片，請點擊右上角儲存同步");
+            } catch (err) {
+                showToast(err.message || "圖片處理失敗", "error");
+            }
+        };
+
+        window.moveHeroSlide = function(idx, delta) {
+            const list = siteData.config.heroSlides;
+            const target = idx + delta;
+            if (!list || target < 0 || target >= list.length) return;
+            [list[idx], list[target]] = [list[target], list[idx]];
+            markAdminDirty();
+            renderAdminMain();
+        };
+
+        window.deleteHeroSlide = function(idx) {
+            const list = siteData.config.heroSlides;
+            if (!list?.[idx]) return;
+            trackReplacedMediaRef(list[idx].image);
+            list.splice(idx, 1);
+            markAdminDirty();
+            renderAdminMain();
+            showToast("已移除背景圖片，記得點擊儲存同步", "info");
+        };
+
         window.pickButtonIcon = function(idx) {
             window.openIconPicker((iconName) => {
+                trackReplacedMediaRef(siteData.config.buttons[idx].iconImage);
                 siteData.config.buttons[idx].icon = iconName;
                 siteData.config.buttons[idx].iconImage = "";
                 markAdminDirty();
@@ -1786,9 +2388,27 @@
             markAdminDirty();
         };
 
+        window.updateConfigBool = function(field, checked) {
+            siteData.config[field] = Boolean(checked);
+            markAdminDirty();
+            applyBrandAndChrome();
+        };
+
+        window.updateConfigNumber = function(field, value) {
+            siteData.config[field] = Number(value);
+            markAdminDirty();
+        };
+
         window.updateButtonField = function(idx, field, value) {
             siteData.config.buttons[idx][field] = value;
             markAdminDirty();
+        };
+
+        window.updateButtonIconUrl = function(idx, val) {
+            trackReplacedMediaRef(siteData.config.buttons[idx].iconImage);
+            siteData.config.buttons[idx].iconImage = val;
+            markAdminDirty();
+            applyBrandAndChrome();
         };
 
         // --- 2. 公告管理 ---
@@ -1859,7 +2479,10 @@
                             <i data-lucide="plus" class="w-4 h-4"></i> 新增活動
                         </button>
                     </div>
-                    ${siteData.activities.map((act, idx) => `
+                    ${siteData.activities.map((act, idx) => {
+                        const previewSrc = resolveImg(act.image);
+                        const isCloud = isCloudImgRef(act.image);
+                        return `
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <input type="text" value="${escapeHtml(act.category)}" oninput="updateActivity(${idx}, 'category', this.value)" placeholder="活動分類"
@@ -1875,12 +2498,16 @@
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <input type="text" value="${escapeHtml(act.image)}" oninput="updateActivity(${idx}, 'image', this.value)" placeholder="封面圖片網址或由右側上傳"
+                                ${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="" class="w-16 h-11 object-cover rounded-lg border border-slate-200 bg-slate-50 shrink-0">` : ""}
+                                <input type="text" value="${isCloud ? "" : escapeHtml(act.image || "")}"
+                                    oninput="updateActivityImageUrl(${idx}, this.value)"
+                                    placeholder="${isCloud ? "✓ 已上傳至獨立雲端媒體庫（若改貼外部網址將覆蓋）" : "封面圖片網址或由右側直接上傳"}"
                                     class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                                <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1">
+                                <label class="cursor-pointer px-3 py-2 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1">
                                     <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳圖片
                                     <input type="file" accept="image/*" class="hidden" onchange="handleItemImageUpload('activities', ${idx}, this)">
                                 </label>
+                                ${act.image ? `<button type="button" onclick="clearItemImage('activities', ${idx})" class="px-2.5 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">移除圖片</button>` : ""}
                             </div>
                             <input type="text" value="${escapeHtml(act.summary)}" oninput="updateActivity(${idx}, 'summary', this.value)" placeholder="活動摘要"
                                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
@@ -1892,8 +2519,8 @@
                                 <input type="text" value="${escapeHtml(act.linkUrl || "")}" oninput="updateActivity(${idx}, 'linkUrl', this.value)" placeholder="報名或活動網址（選填）"
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
-                        </div>
-                    `).join("")}
+                        </div>`;
+                    }).join("")}
                 </div>
             `;
         }
@@ -1915,8 +2542,14 @@
             renderAdminMain();
         };
         window.updateActivity = function(idx, field, val) { siteData.activities[idx][field] = val; markAdminDirty(); };
+        window.updateActivityImageUrl = function(idx, val) {
+            trackReplacedMediaRef(siteData.activities[idx].image);
+            siteData.activities[idx].image = val;
+            markAdminDirty();
+        };
         window.deleteActivity = function(idx) {
             showConfirm("刪除活動", "確定要刪除此活動紀錄嗎？", () => {
+                trackReplacedMediaRef(siteData.activities[idx]?.image);
                 siteData.activities.splice(idx, 1);
                 markAdminDirty();
                 renderAdminMain();
@@ -1927,14 +2560,23 @@
             const file = input.files?.[0];
             if (!file) return;
             try {
-                const dataUrl = await compressImageFile(file, 720, false);
-                siteData[collection][idx].image = dataUrl;
+                const dataUrl = await compressImageFile(file, 850, false);
+                trackReplacedMediaRef(siteData[collection][idx].image);
+                siteData[collection][idx].image = createCloudImgRef(dataUrl);
                 markAdminDirty();
                 renderAdminMain();
-                showToast("圖片已壓縮載入，記得點擊右上角儲存同步");
+                showToast("圖片已加入獨立媒體庫，請點擊右上角「儲存並同步至雲端」");
             } catch (err) {
                 showToast(err.message || "圖片載入失敗", "error");
             }
+        };
+
+        window.clearItemImage = function(collection, idx) {
+            trackReplacedMediaRef(siteData[collection][idx].image);
+            siteData[collection][idx].image = "";
+            markAdminDirty();
+            renderAdminMain();
+            showToast("已移除圖片，記得點擊儲存同步", "info");
         };
 
         // --- 4. 提案進度管理 ---
@@ -2008,7 +2650,10 @@
                             <i data-lucide="plus" class="w-4 h-4"></i> 新增特約商店
                         </button>
                     </div>
-                    ${siteData.shops.map((s, idx) => `
+                    ${siteData.shops.map((s, idx) => {
+                        const previewSrc = resolveImg(s.image);
+                        const isCloud = isCloudImgRef(s.image);
+                        return `
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <input type="text" value="${escapeHtml(s.category)}" oninput="updateShop(${idx}, 'category', this.value)" placeholder="分類（如：餐飲美食）"
@@ -2026,12 +2671,16 @@
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <input type="text" value="${escapeHtml(s.image || "")}" oninput="updateShop(${idx}, 'image', this.value)" placeholder="店家圖片網址或上傳"
+                                ${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="" class="w-16 h-11 object-cover rounded-lg border border-slate-200 bg-slate-50 shrink-0">` : ""}
+                                <input type="text" value="${isCloud ? "" : escapeHtml(s.image || "")}"
+                                    oninput="updateShopImageUrl(${idx}, this.value)"
+                                    placeholder="${isCloud ? "✓ 已上傳至獨立雲端媒體庫（若改貼外部網址將覆蓋）" : "店家圖片網址或由右側直接上傳"}"
                                     class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                                <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1">
+                                <label class="cursor-pointer px-3 py-2 rounded-xl bg-ptivs-navy hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1">
                                     <i data-lucide="upload" class="w-3.5 h-3.5"></i> 上傳圖片
                                     <input type="file" accept="image/*" class="hidden" onchange="handleItemImageUpload('shops', ${idx}, this)">
                                 </label>
+                                ${s.image ? `<button type="button" onclick="clearItemImage('shops', ${idx})" class="px-2.5 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">移除圖片</button>` : ""}
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <input type="text" value="${escapeHtml(s.note || "")}" oninput="updateShop(${idx}, 'note', this.value)" placeholder="備註說明"
@@ -2039,8 +2688,8 @@
                                 <input type="text" value="${escapeHtml(s.mapUrl || "")}" oninput="updateShop(${idx}, 'mapUrl', this.value)" placeholder="Google 地圖連結"
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
-                        </div>
-                    `).join("")}
+                        </div>`;
+                    }).join("")}
                 </div>
             `;
         }
@@ -2061,15 +2710,21 @@
             renderAdminMain();
         };
         window.updateShop = function(idx, field, val) { siteData.shops[idx][field] = val; markAdminDirty(); };
+        window.updateShopImageUrl = function(idx, val) {
+            trackReplacedMediaRef(siteData.shops[idx].image);
+            siteData.shops[idx].image = val;
+            markAdminDirty();
+        };
         window.deleteShop = function(idx) {
             showConfirm("刪除店家", "確定要刪除此特約商店嗎？", () => {
+                trackReplacedMediaRef(siteData.shops[idx]?.image);
                 siteData.shops.splice(idx, 1);
                 markAdminDirty();
                 renderAdminMain();
             });
         };
 
-        // --- 6. 意見信箱管理（支援上傳小圖標圖片與內建圖示） ---
+        // --- 6. 意見信箱管理 ---
         function buildAdminMailboxHtml() {
             return `
                 <div class="space-y-4 fade-in">
@@ -2080,7 +2735,8 @@
                         </button>
                     </div>
                     ${siteData.mailbox.map((m, idx) => {
-                        const mImg = safeUrl(m.iconImage);
+                        const mImg = resolveImg(m.iconImage);
+                        const isCloud = isCloudImgRef(m.iconImage);
                         return `
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2122,7 +2778,9 @@
                                 <input type="text" value="${escapeHtml(m.formUrl)}" oninput="updateMailbox(${idx}, 'formUrl', this.value)" placeholder="Google 表單網址"
                                     class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             </div>
-                            <input type="text" value="${escapeHtml(m.iconImage || "")}" oninput="updateMailbox(${idx}, 'iconImage', this.value)" placeholder="或貼上外部小圖標圖片網址（選填）"
+                            <input type="text" value="${isCloud ? "" : escapeHtml(m.iconImage || "")}"
+                                oninput="updateMailboxIconUrl(${idx}, this.value)"
+                                placeholder="${isCloud ? "✓ 已上傳至獨立雲端媒體庫（若改貼網址將覆蓋）" : "或貼上外部小圖標圖片網址（選填）"}"
                                 class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px]">
                         </div>`;
                     }).join("")}
@@ -2132,6 +2790,7 @@
 
         window.pickMailboxIcon = function(idx) {
             window.openIconPicker((iconName) => {
+                trackReplacedMediaRef(siteData.mailbox[idx].iconImage);
                 siteData.mailbox[idx].icon = iconName;
                 siteData.mailbox[idx].iconImage = "";
                 markAdminDirty();
@@ -2154,15 +2813,21 @@
             renderAdminMain();
         };
         window.updateMailbox = function(idx, field, val) { siteData.mailbox[idx][field] = val; markAdminDirty(); };
+        window.updateMailboxIconUrl = function(idx, val) {
+            trackReplacedMediaRef(siteData.mailbox[idx].iconImage);
+            siteData.mailbox[idx].iconImage = val;
+            markAdminDirty();
+        };
         window.deleteMailbox = function(idx) {
             showConfirm("刪除通道", "確定要刪除此意見信箱通道嗎？", () => {
+                trackReplacedMediaRef(siteData.mailbox[idx]?.iconImage);
                 siteData.mailbox.splice(idx, 1);
                 markAdminDirty();
                 renderAdminMain();
             });
         };
 
-        // --- 7. 第四專區與系統設定（支援上傳小圖標圖片、密碼與 JSON 備份） ---
+        // --- 7. 第四專區與系統設定 ---
         function buildAdminSystemHtml() {
             const sec = siteData.customSection;
             const cards = Array.isArray(sec.cards) ? sec.cards : [];
@@ -2186,7 +2851,8 @@
 
                         <div class="space-y-3 pt-2">
                             ${cards.map((c, idx) => {
-                                const cImg = safeUrl(c.iconImage);
+                                const cImg = resolveImg(c.iconImage);
+                                const isCloud = isCloudImgRef(c.iconImage);
                                 return `
                                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2224,14 +2890,15 @@
                                         <input type="text" value="${escapeHtml(c.linkUrl || "")}" oninput="updateCustomCard(${idx}, 'linkUrl', this.value)" placeholder="連結網址（選填）"
                                             class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
                                     </div>
-                                    <input type="text" value="${escapeHtml(c.iconImage || "")}" oninput="updateCustomCard(${idx}, 'iconImage', this.value)" placeholder="或貼上外部小圖標圖片網址（選填）"
+                                    <input type="text" value="${isCloud ? "" : escapeHtml(c.iconImage || "")}"
+                                        oninput="updateCardIconUrl(${idx}, this.value)"
+                                        placeholder="${isCloud ? "✓ 已上傳至獨立雲端媒體庫（若改貼網址將覆蓋）" : "或貼上外部小圖標圖片網址（選填）"}"
                                         class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-[11px] bg-white">
                                 </div>`;
                             }).join("")}
                         </div>
                     </div>
 
-                    <!-- 管理員密碼 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
                         <h2 class="text-lg font-bold text-ptivs-navy">修改後台管理員密碼</h2>
                         <div class="flex flex-col sm:flex-row gap-3">
@@ -2243,12 +2910,11 @@
                         </div>
                     </div>
 
-                    <!-- 備份與還原 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
                         <h2 class="text-lg font-bold text-ptivs-navy">資料備份與還原</h2>
                         <div class="flex flex-wrap gap-3">
                             <button onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-1.5">
-                                <i data-lucide="download" class="w-4 h-4"></i> 匯出 JSON 備份檔
+                                <i data-lucide="download" class="w-4 h-4"></i> 匯出完整 JSON 備份檔
                             </button>
                             <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5">
                                 <i data-lucide="upload" class="w-4 h-4"></i> 匯入 JSON 還原
@@ -2270,13 +2936,20 @@
             renderAdminMain();
         };
         window.updateCustomCard = function(idx, field, val) { siteData.customSection.cards[idx][field] = val; markAdminDirty(); };
+        window.updateCardIconUrl = function(idx, val) {
+            trackReplacedMediaRef(siteData.customSection.cards[idx].iconImage);
+            siteData.customSection.cards[idx].iconImage = val;
+            markAdminDirty();
+        };
         window.deleteCustomCard = function(idx) {
+            trackReplacedMediaRef(siteData.customSection.cards[idx]?.iconImage);
             siteData.customSection.cards.splice(idx, 1);
             markAdminDirty();
             renderAdminMain();
         };
         window.pickCustomCardIcon = function(idx) {
             window.openIconPicker((iconName) => {
+                trackReplacedMediaRef(siteData.customSection.cards[idx].iconImage);
                 siteData.customSection.cards[idx].icon = iconName;
                 siteData.customSection.cards[idx].iconImage = "";
                 markAdminDirty();
@@ -2298,14 +2971,28 @@
         };
 
         window.exportJsonBackup = function() {
-            const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
+            const exportCopy = structuredClone(siteData);
+            const inlineResolve = (obj, key) => {
+                if (!obj || !isCloudImgRef(obj[key])) return;
+                const id = getCloudMediaId(obj[key]);
+                if (mediaCache.has(id) && mediaCache.get(id)) obj[key] = mediaCache.get(id);
+            };
+            inlineResolve(exportCopy.config, "siteLogo");
+            (exportCopy.config.heroSlides || []).forEach(s => inlineResolve(s, "image"));
+            (exportCopy.config.buttons || []).forEach(b => inlineResolve(b, "iconImage"));
+            (exportCopy.activities || []).forEach(a => inlineResolve(a, "image"));
+            (exportCopy.shops || []).forEach(s => inlineResolve(s, "image"));
+            (exportCopy.mailbox || []).forEach(m => inlineResolve(m, "iconImage"));
+            (exportCopy.customSection?.cards || []).forEach(c => inlineResolve(c, "iconImage"));
+
+            const blob = new Blob([JSON.stringify(exportCopy, null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
             a.download = `ptivssa-backup-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast("已下載 JSON 備份檔案");
+            showToast("已下載完整 JSON 備份檔案");
         };
 
         window.importJsonBackup = function(input) {
@@ -2315,7 +3002,9 @@
             reader.onload = (e) => {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    siteData = normalizeSiteData(parsed);
+                    const normalized = normalizeSiteData(parsed);
+                    migrateInlineImagesToSplitDocs(normalized);
+                    siteData = normalized;
                     markAdminDirty();
                     applyBrandAndChrome();
                     renderAdminMain();
@@ -2329,6 +3018,7 @@
 
         window.resetToDefaultData = function() {
             showConfirm("重設網站資料", "確定要將網站資料恢復為初始範例狀態嗎？（需點擊儲存才會覆寫雲端）", () => {
+                collectAllCloudMediaIds(siteData).forEach(id => pendingMediaDeletes.add(id));
                 const keepPwd = siteData.config.adminPassword;
                 siteData = structuredClone(DEFAULT_SITE_DATA);
                 siteData.config.adminPassword = keepPwd;
@@ -2343,6 +3033,9 @@
         // Firebase 即時監聽與初始化
         // =================================================================
         function initApp() {
+            if (window.location.hash !== "#admin") {
+                history.replaceState({ page: "home", latestTab: "announcements" }, "", window.location.pathname + window.location.search);
+            }
             applyBrandAndChrome();
             updateNavHighlight();
             renderFrontend();
